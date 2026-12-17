@@ -492,6 +492,22 @@
     .price .btn { width: 100%; height: 44px; font-size: 14.5px; }
     .note { color: var(--muted); font-size: 14.5px; margin-top: 20px; }
 
+
+    /* Plan tabs and plan cards */
+    .plan-tabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; margin-bottom: 28px; }
+    .plan-tabs button { height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); font: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer; }
+    .plan-tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+    .plans { grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .plans .price { padding: 22px 20px; }
+    .plans .price .amt { font-size: 30px; }
+    .price .yr { flex: 0; margin: -4px 0 6px; font-size: 13px; color: var(--muted); }
+    .plan-feat { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 6px; flex: 1; font-size: 14px; color: var(--ink-2); }
+    .plan-feat li::before { content: '✓ '; color: var(--accent); font-weight: 800; }
+    .plans[hidden] { display: none; }
+    @media (max-width: 1080px) { .plans { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 920px) { .plans { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .plans { grid-template-columns: 1fr; } .plan-tabs { display: flex; } .plan-tabs button { flex: 1; padding: 0 10px; } }
+
     /* FAQ */
     .faq-list { max-width: 780px; }
     details {
@@ -789,31 +805,120 @@
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Pricing</span>
-        <h2>Simple pricing</h2>
-        <p>Start free. Pay only when you're happy, by the number of students.</p>
+        <h2>Simple pricing, by the number of students</h2>
+        <p>Every plan has fees, attendance, receipts, reports and online payments. Pick your size.</p>
       </div>
-      <div class="pricing">
+      <div class="plan-tabs" role="tablist" aria-label="Institution type">
+        <button type="button" role="tab" id="tab-coaching" aria-controls="plans-coaching" aria-selected="true">Coaching &amp; tuition</button>
+        <button type="button" role="tab" id="tab-school" aria-controls="plans-school" aria-selected="false">Schools</button>
+      </div>
+      <div class="pricing plans" id="plans-coaching" role="tabpanel" aria-labelledby="tab-coaching">
         <div class="price">
           <h3>Free</h3>
-          <div class="amt">₹0</div>
-          <p>Up to 25 students. Fees, attendance and receipts.</p>
+          <div class="amt">₹0<small> forever</small></div>
+          <p class="yr">No card needed</p>
+          <ul class="plan-feat">
+            <li>Up to 25 students</li>
+            <li>100 WhatsApp messages a month</li>
+          </ul>
           <a class="btn btn-ghost" href="https://app.classkendra.com/login">Start free</a>
+        </div>
+        <div class="price">
+          <h3>Tuition Lite</h3>
+          <div class="amt">₹399<small> /month</small></div>
+          <p class="yr">or ₹3,990 /year (2 months free)</p>
+          <ul class="plan-feat">
+            <li>Up to 50 students</li>
+            <li>500 WhatsApp messages a month</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://app.classkendra.com/login">Start free trial</a>
+        </div>
+        <div class="price">
+          <h3>Starter</h3>
+          <div class="amt">₹799<small> /month</small></div>
+          <p class="yr">or ₹7,990 /year (2 months free)</p>
+          <ul class="plan-feat">
+            <li>Up to 100 students</li>
+            <li>1,000 WhatsApp messages a month</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://app.classkendra.com/login">Start free trial</a>
         </div>
         <div class="price pop">
           <span class="pop-badge">Most popular</span>
-          <h3>Coaching centres</h3>
-          <div class="amt">₹399<small> /month onwards</small></div>
-          <p>From 50 students, with WhatsApp reminders and online payments.</p>
+          <h3>Growth</h3>
+          <div class="amt">₹1,999<small> /month</small></div>
+          <p class="yr">or ₹19,990 /year (2 months free)</p>
+          <ul class="plan-feat">
+            <li>Up to 300 students</li>
+            <li>3,000 WhatsApp messages a month</li>
+          </ul>
           <a class="btn btn-primary" href="https://app.classkendra.com/login">Start free trial</a>
         </div>
         <div class="price">
-          <h3>Schools</h3>
-          <div class="amt">₹749<small> /month onwards</small></div>
-          <p>From 100 students. Save about 2 months with a yearly plan.</p>
-          <a class="btn btn-ghost" href="https://wa.me/919161495113?text=Hi%2C%20please%20share%20ClassKendra%20school%20pricing" target="_blank" rel="noopener">Get a quote</a>
+          <h3>Pro</h3>
+          <div class="amt">₹3,499<small> /month</small></div>
+          <p class="yr">or ₹34,990 /year (2 months free)</p>
+          <ul class="plan-feat">
+            <li>Up to 600 students</li>
+            <li>6,000 WhatsApp messages a month</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://app.classkendra.com/login">Start free trial</a>
         </div>
       </div>
-      <p class="note">Prices exclude taxes. <a href="https://wa.me/919161495113?text=Hi%2C%20please%20share%20ClassKendra%20pricing" target="_blank" rel="noopener">WhatsApp us</a> for a quote for your school.</p>
+      <div class="pricing plans" id="plans-school" role="tabpanel" aria-labelledby="tab-school" hidden>
+        <div class="price">
+          <h3>School 100</h3>
+          <div class="amt">₹699<small> /month</small></div>
+          <p class="yr">or ₹6,990 /year (2 months free)</p>
+          <ul class="plan-feat">
+            <li>Up to 100 students</li>
+            <li>500 WhatsApp messages a month</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://app.classkendra.com/login">Start free trial</a>
+        </div>
+        <div class="price pop">
+          <span class="pop-badge">Most popular</span>
+          <h3>School 200</h3>
+          <div class="amt">₹999<small> /month</small></div>
+          <p class="yr">or ₹9,990 /year (2 months free)</p>
+          <ul class="plan-feat">
+            <li>Up to 200 students</li>
+            <li>1,000 WhatsApp messages a month</li>
+          </ul>
+          <a class="btn btn-primary" href="https://app.classkendra.com/login">Start free trial</a>
+        </div>
+        <div class="price">
+          <h3>School 300</h3>
+          <div class="amt">₹1,299<small> /month</small></div>
+          <p class="yr">or ₹12,990 /year (2 months free)</p>
+          <ul class="plan-feat">
+            <li>Up to 300 students</li>
+            <li>1,500 WhatsApp messages a month</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://app.classkendra.com/login">Start free trial</a>
+        </div>
+        <div class="price">
+          <h3>School 500</h3>
+          <div class="amt">₹1,799<small> /month</small></div>
+          <p class="yr">or ₹17,990 /year (2 months free)</p>
+          <ul class="plan-feat">
+            <li>Up to 500 students</li>
+            <li>2,500 WhatsApp messages a month</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://app.classkendra.com/login">Start free trial</a>
+        </div>
+        <div class="price">
+          <h3>School 1000</h3>
+          <div class="amt">₹2,999<small> /month</small></div>
+          <p class="yr">or ₹29,990 /year (2 months free)</p>
+          <ul class="plan-feat">
+            <li>Up to 1,000 students</li>
+            <li>5,000 WhatsApp messages a month</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://app.classkendra.com/login">Start free trial</a>
+        </div>
+      </div>
+      <p class="note">Prices exclude taxes. More than 1,000 students? <a href="https://wa.me/919161495113?text=Hi%2C%20please%20share%20ClassKendra%20pricing%20for%20a%20large%20school" target="_blank" rel="noopener">WhatsApp us</a> for a quote.</p>
     </div>
   </section>
 
@@ -866,5 +971,18 @@
   </div>
 </footer>
 
+
+<script>
+  // Pricing tabs: Coaching / Schools
+  document.querySelectorAll('.plan-tabs [role="tab"]').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      document.querySelectorAll('.plan-tabs [role="tab"]').forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    });
+  });
+</script>
 </body>
 </html>
