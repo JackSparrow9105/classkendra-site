@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ClassKendra – Fees, attendance and WhatsApp reminders for schools and coaching centres</title>
   <meta name="description" content="ClassKendra helps schools and coaching centres collect fees, mark attendance and send WhatsApp reminders and receipts to parents, all from a phone. In English and Hindi. Free trial.">
-  <meta name="theme-color" content="#F4F5FA">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://classkendra.com/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any">
@@ -641,6 +643,62 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
+    }
+
+    /* Dark mode: follows the phone or computer setting */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1020;
+        --surface: #121a2e;
+        --ink: #e8ecf5;
+        --ink-2: #b4bdd0;
+        --muted: #8c96ab;
+        --accent: #7c74ff;
+        --accent-dark: #6a61f5;
+        --accent-soft: rgba(124, 116, 255, .14);
+        --accent-border: rgba(124, 116, 255, .35);
+        --line: #222c44;
+        --wa: #22a85a;
+        --wa-dark: #1c9650;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+        --shadow-md: 0 12px 30px -8px rgba(0, 0, 0, .5);
+        --shadow-lg: 0 32px 64px -16px rgba(0, 0, 0, .7), 0 12px 24px -8px rgba(124, 116, 255, .18);
+      }
+      header { background: rgba(11, 16, 32, .85); border-bottom-color: var(--line); }
+      .hero-wrap {
+        background:
+          radial-gradient(60% 55% at 85% 20%, rgba(124, 116, 255, .16), transparent 70%),
+          radial-gradient(50% 45% at 10% 10%, rgba(34, 168, 90, .08), transparent 65%),
+          linear-gradient(180deg, #0e1528 0%, var(--bg) 100%);
+      }
+      .btn-primary { background: #5b52f0; box-shadow: 0 6px 16px -4px rgba(91, 82, 240, .5); }
+      .btn-primary:hover { background: #4f46e5; }
+      .btn-ghost:hover { background: #18223a; border-color: #2e3a57; }
+      .pill { color: #c9c5ff; }
+      .eyebrow { color: #a5a0ff; }
+      .phone { background: linear-gradient(145deg, #2a344d 0%, #1a2236 100%); box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(255, 255, 255, .1); }
+      .screen { background: #0f1629; }
+      .notch { background: #000; }
+      .tile, .row { background: #16203a; border-color: #243050; }
+      .tile.accent { background: linear-gradient(135deg, #5b52f0 0%, #4338ca 100%); }
+      .tag.paid { background: rgba(34, 197, 94, .16); color: #6ee7a0; }
+      .tag.due { background: rgba(239, 68, 68, .16); color: #fca5a5; }
+      .wa-msg { background: #133a26; border-color: #1d5236; color: #d4f5df; }
+      .wa-meta { color: #8fd3a7; }
+      .wa-ticks { color: #60a5fa; }
+      .icon.wa { background: rgba(34, 168, 90, .14); border-color: rgba(34, 168, 90, .35); color: #4ade80; }
+      .step::before { background: var(--accent); color: #fff; }
+      .split .card.school::before { background: #94a3b8; }
+      details:hover { border-color: #2e3a57; }
+      .price.pop { box-shadow: 0 18px 36px -14px rgba(124, 116, 255, .35); }
+      .band { background: linear-gradient(135deg, #151d35 0%, #231f5c 100%); border: 1px solid var(--line); }
+      footer { background: #0e1528; }
+      a { color: #a5a0ff; }
+      .btn, .btn:hover { color: inherit; }
+      .btn-primary, .btn-primary:hover, .btn-wa, .btn-wa:hover { color: #fff; }
+      .btn-ghost { color: var(--ink); }
+      footer a { color: var(--ink-2); }
+      footer a:hover { color: #a5a0ff; }
     }
   </style>
 </head>
