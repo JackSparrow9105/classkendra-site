@@ -243,15 +243,17 @@
     }
     @media (max-width: 350px) { .brand { font-size: 15px; } .brand .logo { width: 24px; } .nav { gap: 9px; } .nav .btn.sm { padding: 0 11px; font-size: 14px; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
-      /* Photo banner: the photo fills the slide, with a dark fade on the text side so the words stay readable */
-    .slide.photo { min-height: 620px; background: #0b0f24; } .slide.photo .big { color: #fff; } .slide.photo .slide-copy > * { max-width: 530px; } .slide.photo .trust { color: #fff; } .slide.photo .lead { max-width: 480px; }
-    .slide.photo::before { background: linear-gradient(90deg, rgba(11, 15, 36, .92) 0, rgba(11, 15, 36, .8) 36%, rgba(11, 15, 36, .08) 68%); }
-    .teach .art { width: 86%; object-position: 50% 45%; } .slide.teach::before { background: linear-gradient(90deg, #0b0f24 14%, rgba(11, 15, 36, .82) 36%, rgba(11, 15, 36, .08) 66%); }
-    .pay .art { object-position: 50% 45%; } .room .art { object-position: 50% 75%; }
+      /* Photo banner: the photo sits right of the text, and a dimmed copy of it fills the left side */
+    .slide.photo { min-height: 660px; background: #0b0f24 0 40% / cover; } .slide.photo .big, .slide.photo .trust { color: #fff; } .slide.photo .slide-copy > * { max-width: 400px; } .slide.photo .trust { flex-direction: column; gap: 8px; }
+    .slide.photo::before { background: linear-gradient(90deg, rgba(11, 15, 36, .93) 34%, rgba(11, 15, 36, .55) 44%, rgba(11, 15, 36, 0) 54%); }
+    .slide.photo .art { width: 70%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%); mask-image: linear-gradient(90deg, transparent, #000 16%); }
+    .slide.draw { background-image: url(/kids-drawing.jpg); } .slide.pay { background-image: url(/parent.jpg); } .slide.pupils { background-image: url(/kids-class.jpg); }
+    .slide.draw .art { object-position: 100% 60%; } .slide.pay .art { object-position: 100% 50%; } .slide.pupils .art { object-position: 50% 40%; }
     @media (max-width: 1099px) {
-      .slide.photo { min-height: 680px; } .slide.photo .art { top: 0; bottom: auto; width: 100%; height: 66%; }
-      .slide.photo::before, .slide.teach::before { background: linear-gradient(0deg, #0b0f24 38%, rgba(11, 15, 36, .75) 52%, rgba(11, 15, 36, 0) 72%); }
-      .teach .art { object-position: 62% 20%; } .pay .art { object-position: 84% 0; } .room .art { object-position: 22% 0; } .slide.photo .trust { display: none; }
+      .slide.photo { min-height: 720px; background: #0b0f24; } .slide.photo .slide-copy > * { max-width: 530px; } .slide.photo .trust { display: none; }
+      .slide.photo .art { top: 0; bottom: auto; width: 100%; height: 54%; -webkit-mask-image: none; mask-image: none; }
+      .slide.photo::before { background: linear-gradient(0deg, #0b0f24 46%, rgba(11, 15, 36, .5) 53%, rgba(11, 15, 36, 0) 60%); }
+      .slide.draw .art { object-position: 88% 50%; } .slide.pay .art { object-position: 84% 45%; } .slide.pupils .art { object-position: 50% 30%; }
     }
   </style>
 </head>
@@ -271,8 +273,8 @@
 <main>
   <section class="banner" style="padding:0" aria-roledescription="carousel" aria-label="What ClassKendra does">
   <div class="slides" id="slides">
-  <div class="slide photo teach" role="group" aria-roledescription="slide" aria-label="1 of 3">
-    <img class="art" src="/teacher.jpg" width="1139" height="787" alt="A teacher explains an equation at the whiteboard while a student raises a hand." fetchpriority="high">
+  <div class="slide photo draw" role="group" aria-roledescription="slide" aria-label="1 of 3">
+    <img class="art" src="/kids-drawing.jpg" width="1185" height="787" alt="Two young girls draw with crayons at a classroom table." fetchpriority="high">
     <div class="wrap slide-copy">
       <h1 class="big">Collect fees on time. Mark attendance in seconds.</h1>
       <p class="lead">For schools and coaching centres. Fee reminders, receipts and absent alerts reach parents on WhatsApp, and they can pay online.</p>
@@ -298,8 +300,8 @@
       </div>
     </div>
   </div>
-  <div class="slide photo room" role="group" aria-roledescription="slide" aria-label="3 of 3">
-    <img class="art" src="/classroom.jpg" width="1185" height="787" alt="Students in maroon uniforms listen to their teacher in a classroom." loading="lazy">
+  <div class="slide photo pupils" role="group" aria-roledescription="slide" aria-label="3 of 3">
+    <img class="art" src="/kids-class.jpg" width="1279" height="718" alt="Two schoolboys in blue uniforms listen in class." loading="lazy">
     <div class="wrap slide-copy">
       <h2 class="big">Absent today? Their parent gets a message.</h2>
       <p class="lead">Everyone starts as present. The teacher taps who is missing and saves. ClassKendra tells the parents on WhatsApp.</p>
