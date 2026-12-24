@@ -96,7 +96,8 @@
     .slide.photo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(10, 14, 34, .86) 20%, rgba(10, 14, 34, .1) 75%); } .slide.photo .slide-copy { z-index: 2; }
     .strip { background: var(--deep); color: #d9d7ff; font-size: 13px; }
     .call { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; } .nav a.call { gap: 7px; } .call svg { width: 17px; height: 17px; flex: none; } .strip .call { min-height: 44px; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; } .strip .call:hover { text-decoration: underline; }
-    @media (max-width: 1000px) { .nav a.wide { display: none; } }
+    .topcall { display: none; }
+    @media (max-width: 1000px) { .nav a.wide { display: none; } .topcall { display: flex; justify-content: center; min-height: 44px; background: var(--deep); color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; } .strip .call { display: none; } }
     .strip .wrap { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; min-height: 44px; }
 
     .stage { position: relative; align-self: end; display: flex; justify-content: center; padding-top: 12px; }
@@ -255,10 +256,29 @@
       .slide.photo::before { background: linear-gradient(0deg, #0b0f24 46%, rgba(11, 15, 36, .5) 53%, rgba(11, 15, 36, 0) 60%); }
       .slide.draw .art { object-position: 88% 50%; } .slide.pay .art { object-position: 84% 45%; } .slide.pupils .art { object-position: 50% 30%; }
     }
+    /* Parents on WhatsApp: example chats */
+    .wps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .wps li { display: flex; flex-direction: column; } .wps h3 { margin-top: 22px; font-size: 21px; } .wps p { margin-top: 6px; color: var(--ink-2); }
+    .wp { box-shadow: 0 0 0 1px var(--line); border: 9px solid #0e1325; border-radius: 38px; overflow: hidden; background: #ece7de; color: #14211b; max-width: 360px; width: 100%; }
+    .wp-in { display: flex; flex-direction: column; height: 625px; font-size: 14.5px; line-height: 1.42; }
+    .wp-top { display: flex; align-items: center; gap: 10px; padding: 14px 16px 12px; background: #0b5c43; color: #fff; } .wp-top i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--accent); font: 800 14px var(--font); flex: none; }
+    .wp-top b, .wp-top small { display: block; } .wp-top b { font-size: 16px; } .wp-top small { font-size: 12px; color: #d3f0e0; }
+    .wp-chat { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; overflow: hidden; }
+    .wp-day { align-self: center; padding: 3px 12px; border-radius: 9px; background: #fff; color: #4d5a54; font-size: 12px; }
+    .m { max-width: 90%; padding: 8px 11px 6px; border-radius: 4px 14px 14px 14px; background: #fff; overflow-wrap: anywhere; } .m.me { align-self: flex-end; border-radius: 14px 4px 14px 14px; background: #d3f3d0; }
+    .m time { display: block; margin-top: 2px; text-align: right; font-size: 11px; color: #5d6b64; } .m u { color: #0a58b5; }
+    .pdf { display: flex; align-items: center; gap: 10px; margin: 0 -3px 8px; padding: 10px; border-radius: 9px; background: #eef1f0; } .pdf i { padding: 8px 5px; border-radius: 5px; background: #c2320c; color: #fff; font: 800 11px var(--font); } .pdf b, .pdf small { display: block; font-size: 13px; } .pdf small { color: #5d6b64; }
+    .m-btn { width: 90%; margin-top: -4px; padding: 9px; border-radius: 12px; background: #fff; color: #0b6b4a; font-weight: 700; text-align: center; }
+    .m-list { align-self: stretch; margin: auto -12px -12px; padding: 10px 18px 12px; border-radius: 18px 18px 0 0; background: #fff; } .m-list b { display: block; margin-top: 5px; font-size: 12px; color: #0b6b4a; } .m-list span { display: block; padding: 3px 0; }
+    .wp-type { display: flex; align-items: center; gap: 8px; padding: 8px 10px 12px; } .wp-type span { flex: 1; padding: 8px 14px; border-radius: 20px; background: #fff; color: #5d6b64; } .wp-type i { width: 37px; height: 37px; border-radius: 50%; background: #0b6b4a; }
+    @media (max-width: 900px) {
+      .wps { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(300px, 82vw); gap: 20px; margin-inline: calc(50% - 50vw); padding: 0 max(20px, calc(50vw - 50%)) 8px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 20px; } .wps li { scroll-snap-align: start; }
+    }
   </style>
 </head>
 <body>
 
+<a class="call topcall" href="tel:+918810365177"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> Call us: +91 88103 65177</a>
 <header>
   <div class="wrap nav">
     <a class="brand" href="/"><svg class="logo" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path d="M4 11 Q15 7 24 12 Q33 7 44 11 V38 Q33 34 24 39 Q15 34 4 38 Z" fill="#fff"/><path d="M15 24 L21.5 30.5 L33.5 18.5" fill="none" stroke="#4F46E5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg> ClassKendra</a>
@@ -378,6 +398,36 @@
           <div class="show"><div class="payline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Paid by UPI <span>₹2,500</span></div><div class="payline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Receipt sent <span>R-2026-0043</span></div></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="parents" class="parents">
+    <div class="wrap">
+      <div class="head"><h2>Parents stay connected on WhatsApp</h2><p>Nothing to install and no login. You save the parent's WhatsApp number with the student, and the updates start.</p></div>
+      <ol class="wps" tabindex="0" aria-label="Three example chats">
+        <li><div class="wp" role="img" aria-label="Example chat. A fee reminder for Priya with a payment link, then the receipt after the parent pays.">
+          <div class="wp-in" aria-hidden="true">
+            <div class="wp-top"><i>CK</i><span><b>ClassKendra</b><small>Your school's updates</small></span></div>
+            <div class="wp-chat"><span class="wp-day">Today</span><div class="m">Namaste! Priya's fees of ₹2,500 at Sunrise Public School are due (due 10/12). Pay here: <u>app.classkendra.com/pay/…</u><time>10:02</time></div><div class="m"><span class="pdf"><i>PDF</i><span><b>Receipt R-2026-0043</b><small>PDF receipt</small></span></span>Sunrise Public School: received ₹2,500 for Priya. Receipt R-2026-0043. Thank you!<time>10:09</time></div></div>
+            <div class="wp-type"><span>Message</span><i></i></div>
+          </div>
+        </div><h3>1. Your message arrives</h3><p>Parents tap the link, pay by UPI or card, and get the receipt in the same chat.</p></li>
+        <li><div class="wp" role="img" aria-label="Example chat. The parent sends Hi and gets a list: fee receipts, fee statement, fees due, attendance and holidays.">
+          <div class="wp-in" aria-hidden="true">
+            <div class="wp-top"><i>CK</i><span><b>ClassKendra</b><small>Your school's updates</small></span></div>
+            <div class="wp-chat"><span class="wp-day">Today</span><div class="m me">Hi<time>7:31</time></div><div class="m">Namaste! 🙏 What would you like for <b>Priya</b> (Sunrise Public School)?<time>7:31</time></div><div class="m-btn">☰ Choose</div><div class="m-list"><b>Fees</b><span>🧾 Fee receipts</span><span>📄 Fee statement</span><span>💰 Fees due</span><b>Attendance</b><span>📅 This month</span><span>📅 Last month</span><b>Centre</b><span>🏖️ Holidays</span></div></div>
+            <div class="wp-type"><span>Message</span><i></i></div>
+          </div>
+        </div><h3>2. They reply "Hi"</h3><p>A menu opens. They choose receipts, fees due, attendance or holidays, at any time of day.</p></li>
+        <li><div class="wp" role="img" aria-label="Example chat. The parent is told Rohan is absent, then types attendance and gets this month's days.">
+          <div class="wp-in" aria-hidden="true">
+            <div class="wp-top"><i>CK</i><span><b>ClassKendra</b><small>Your school's updates</small></span></div>
+            <div class="wp-chat"><span class="wp-day">Today</span><div class="m">Namaste! Rohan was absent at Sunrise Public School today (Thu, 24 December).<time>9:15</time></div><div class="m me">Attendance<time>18:40</time></div><div class="m">📅 <b>Attendance – Rohan</b> (December 2026)<br><br>Present: <b>17 of 19 days</b> (89%)<br>Absent: 8 Dec (Tue), 24 Dec (Thu)<br><br>Reply <b>last month</b> for November.<time>18:40</time></div></div>
+            <div class="wp-type"><span>Message</span><i></i></div>
+          </div>
+        </div><h3>3. They ask, it answers</h3><p>Typing "attendance" shows the days present and absent. It works in Hindi too.</p></li>
+      </ol>
+      <p class="note">Example chats with example names. Parents see only their own children, matched by their mobile number. Online payment is on paid plans.</p>
     </div>
   </section>
 
