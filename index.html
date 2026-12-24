@@ -7,8 +7,8 @@
   <meta name="description" content="ClassKendra helps schools and coaching centres collect fees, mark attendance and send WhatsApp reminders and receipts to parents, all from a phone. In English and Hindi. Free trial.">
   <meta name="color-scheme" content="light dark">
   <meta name="darkreader-lock">
-  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#2e2787" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://classkendra.com/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any">
@@ -17,829 +17,337 @@
   <meta property="og:description" content="Fees, attendance and WhatsApp parent reminders in one simple app. English and Hindi.">
   <meta property="og:url" content="https://classkendra.com/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://classkendra.com/icons/icon-512x512.png">
+  <meta property="og:image" content="https://classkendra.com/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f6f7fb;
-      --surface: #ffffff;
-      --ink: #0f172a;
-      --ink-2: #475569;
-      --muted: #64748b;
-      --accent: #4f46e5;
-      --accent-dark: #3730a3;
-      --accent-soft: #eef2ff;
-      --accent-border: #c7d2fe;
-      --line: #e2e8f0;
-      --wa: #16a34a;
-      --wa-dark: #15803d;
-      --radius: 18px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, .05), 0 4px 12px rgba(15, 23, 42, .04);
-      --shadow-md: 0 12px 30px -8px rgba(15, 23, 42, .1), 0 4px 10px -4px rgba(15, 23, 42, .04);
-      --shadow-lg: 0 32px 64px -16px rgba(15, 23, 42, .28), 0 12px 24px -8px rgba(79, 70, 229, .14);
+      --bg: #f3f4fb; --surface: #fff; --ink: #0e1325; --ink-2: #3f4458; --muted: #5b6175; --line: #dfe2ee;
+      --accent: #4f46e5; --accent-dark: #3730a3; --accent-soft: #e9e7fd; --ok: #0b8a62; --no: #c2320c; --deep: #2e2787;
+      --sun: #ffc845; --sun-ink: #3b2a00;
+      --wa: #0b7a4b; --wa-bg: #d3f0e0; --wa-ink: #08402a;
+      --sand: #ffe9b8; --sand-ink: #5c3a00; --red: #c2320c;
       --font: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-    a { color: var(--accent); text-underline-offset: 3px; }
-    a:focus-visible, summary:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-      border-radius: 6px;
-    }
-    img { display: block; max-width: 100%; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, .86);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(226, 232, 240, .85);
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-      gap: 16px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 800;
-      font-size: 19px;
-      letter-spacing: -.025em;
-    }
-    .brand .logo { width: 34px; height: 34px; flex-shrink: 0; }
-    .nav-links { display: flex; align-items: center; gap: 26px; }
-    .nav-links a.plain {
-      color: var(--ink-2);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 14.5px;
-      transition: color .15s ease;
-    }
-    .nav-links a.plain:hover { color: var(--ink); }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      height: 48px;
-      padding: 0 22px;
-      border-radius: 12px;
-      font: inherit;
-      font-weight: 700;
-      font-size: 15px;
-      text-decoration: none;
-      border: 1px solid transparent;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform .15s ease, background-color .15s ease, box-shadow .15s ease, border-color .15s ease;
-    }
-    .btn:active { transform: translateY(1px); }
-    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 6px 16px -4px rgba(79, 70, 229, .45);
-    }
-    .btn-primary:hover {
-      background: var(--accent-dark);
-      transform: translateY(-1px);
-      box-shadow: 0 10px 22px -6px rgba(79, 70, 229, .55);
-    }
-    .btn-ghost {
-      background: var(--surface);
-      color: var(--ink);
-      border-color: var(--line);
-    }
-    .btn-ghost:hover {
-      border-color: #cbd5e1;
-      background: #f8fafc;
-    }
-    .btn-wa {
-      background: var(--wa);
-      color: #fff;
-      box-shadow: 0 6px 16px -4px rgba(22, 163, 74, .4);
-    }
-    .btn-wa:hover {
-      background: var(--wa-dark);
-      transform: translateY(-1px);
-      box-shadow: 0 10px 22px -6px rgba(22, 163, 74, .5);
-    }
-    .btn-sm { height: 38px; padding: 0 15px; font-size: 14px; border-radius: 10px; box-shadow: none; }
-
-    /* Hero */
-    .hero-wrap {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(60% 55% at 85% 20%, rgba(79, 70, 229, .10), transparent 70%),
-        radial-gradient(50% 45% at 10% 10%, rgba(22, 163, 74, .06), transparent 65%),
-        linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
-      border-bottom: 1px solid var(--line);
-    }
-    .hero {
-      display: grid;
-      grid-template-columns: 1.12fr .88fr;
-      gap: 56px;
-      align-items: center;
-      padding-top: 68px;
-      padding-bottom: 72px;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      border: 1px solid var(--accent-border);
-      font-weight: 700;
-      font-size: 13px;
-      padding: 6px 14px;
-      border-radius: 999px;
-    }
-    .pill::before {
-      content: '';
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, .2);
-    }
-    h1 {
-      font-size: clamp(34px, 4.8vw, 54px);
-      line-height: 1.07;
-      letter-spacing: -.035em;
-      margin: 20px 0 18px;
-      color: var(--ink);
-    }
-    .lead {
-      font-size: 18px;
-      line-height: 1.65;
-      color: var(--ink-2);
-      margin: 0 0 30px;
-      max-width: 34em;
-    }
-    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
-    .trust {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 22px;
-      margin-top: 26px;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .trust span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .trust span::before {
-      content: '✓';
-      display: inline-grid;
-      place-items: center;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    /* Phone Mockup */
-    .phone-stage {
-      position: relative;
-      display: flex;
-      justify-content: center;
-    }
-    .phone {
-      width: 316px;
-      background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
-      border-radius: 44px;
-      padding: 11px;
-      box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(255, 255, 255, .14);
-    }
-    .screen {
-      background: #f8fafc;
-      border-radius: 34px;
-      padding: 12px 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .status-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 6px 4px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .notch {
-      width: 74px;
-      height: 16px;
-      background: #0f172a;
-      border-radius: 999px;
-    }
-    .s-head { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 2px; }
-    .s-title { font-size: 19px; font-weight: 800; letter-spacing: -.025em; margin-top: -6px; color: var(--ink); }
-    .tiles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
-    .tile {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 11px 12px;
-    }
-    .tile small { display: block; color: var(--muted); font-size: 11px; font-weight: 600; margin-bottom: 2px; }
-    .tile b { font-size: 18px; letter-spacing: -.025em; color: var(--ink); }
-    .tile.accent {
-      background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
-      border-color: transparent;
-      color: #fff;
-      box-shadow: 0 8px 18px -6px rgba(79, 70, 229, .5);
-    }
-    .tile.accent small { color: #c7d2fe; }
-    .tile.accent b { color: #fff; }
-    .row {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 9px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-    }
-    .row strong { display: block; font-size: 13px; color: var(--ink); }
-    .row span.sub { color: var(--muted); font-size: 11px; }
-    .tag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
-    .tag.paid { background: #dcfce7; color: #166534; }
-    .tag.due { background: #fee2e2; color: #991b1b; }
-    .wa-msg {
-      background: #e7ffdb;
-      border: 1px solid #c5ecc0;
-      border-radius: 14px 14px 14px 4px;
-      padding: 10px 12px;
-      font-size: 11.5px;
-      line-height: 1.45;
-      color: #14361d;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, .05);
-    }
-    .wa-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 6px;
-      font-size: 10px;
-      font-weight: 700;
-      color: #3f6b47;
-    }
-    .wa-ticks { color: #2563eb; letter-spacing: -2px; }
-
-    /* Sections */
-    section { padding: 80px 0; }
-    section.alt {
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .section-head { max-width: 640px; margin-bottom: 40px; }
-    .eyebrow {
-      display: inline-block;
-      font-size: 12.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    h2 {
-      font-size: clamp(26px, 3.4vw, 38px);
-      letter-spacing: -.03em;
-      line-height: 1.15;
-      margin: 0 0 12px;
-      color: var(--ink);
-    }
-    .section-head p { color: var(--ink-2); margin: 0; font-size: 17px; }
-
-    /* Feature Grid */
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-    }
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--accent-border);
-    }
-    .card h3 { margin: 16px 0 8px; font-size: 18px; letter-spacing: -.015em; color: var(--ink); }
-    .card p { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
-    .icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-    }
-    .icon svg { width: 22px; height: 22px; }
-    .icon.wa { background: #ecfdf5; border-color: #bbf7d0; color: var(--wa); }
-
-    /* Split (Coaching vs Schools) */
-    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .split .card {
-      padding: 30px;
-      position: relative;
-      overflow: hidden;
-    }
-    .split .card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: var(--accent);
-    }
-    .split .card.school::before { background: var(--ink); }
-    .split .card h3 { margin-top: 0; font-size: 21px; }
-    .check-list {
-      list-style: none;
-      margin: 18px 0 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-    .check-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      color: var(--ink-2);
-      font-size: 15.5px;
-    }
-    .check-list li::before {
-      content: '✓';
-      flex-shrink: 0;
-      margin-top: 3px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    /* Steps */
-    .steps {
-      counter-reset: s;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      position: relative;
-    }
-    .step {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
-    }
-    .step::before {
-      counter-increment: s;
-      content: counter(s);
-      display: grid;
-      place-items: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--ink);
-      color: #fff;
-      font-weight: 800;
-      font-size: 15px;
-      margin-bottom: 16px;
-    }
-    .step h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -.015em; }
-    .step p { margin: 0; color: var(--ink-2); font-size: 15px; }
-
-    /* Pricing */
-    .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
-    .price {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: var(--shadow-sm);
-      position: relative;
-    }
-    .price.pop {
-      border: 2px solid var(--accent);
-      box-shadow: 0 18px 36px -14px rgba(79, 70, 229, .22);
-    }
-    .pop-badge {
-      position: absolute;
-      top: -12px;
-      right: 22px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: .03em;
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-    .price h3 { margin: 0; font-size: 18px; color: var(--ink); }
-    .price .amt { font-size: 38px; font-weight: 800; letter-spacing: -.035em; line-height: 1.1; margin: 4px 0; }
-    .price .amt small { font-size: 15px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
-    .price p { margin: 0 0 14px; color: var(--ink-2); font-size: 15px; flex: 1; }
-    .price .btn { width: 100%; height: 44px; font-size: 14.5px; }
-    .note { color: var(--muted); font-size: 14.5px; margin-top: 20px; }
-
-
-    /* Plan tabs and plan cards */
-    .plan-tabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; margin-bottom: 28px; }
-    .plan-tabs button { height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); font: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer; }
-    .plan-tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
-    .plans { grid-template-columns: repeat(5, 1fr); gap: 14px; }
-    .plans .price { padding: 22px 20px; }
-    .plans .price .amt { font-size: 30px; }
-    .price .yr { flex: 0; margin: -4px 0 6px; font-size: 13px; color: var(--muted); }
-    .plan-feat { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 6px; flex: 1; font-size: 14px; color: var(--ink-2); }
-    .plan-feat li::before { content: '✓ '; color: var(--accent); font-weight: 800; }
-    .plans[hidden] { display: none; }
-    @media (max-width: 1080px) { .plans { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 920px) { .plans { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 640px) { .plans { grid-template-columns: 1fr; } .plan-tabs { display: flex; } .plan-tabs button { flex: 1; padding: 0 10px; } }
-
-    /* FAQ */
-    .faq-list { max-width: 780px; }
-    details {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 0;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-sm);
-      transition: border-color .15s ease;
-    }
-    details:hover { border-color: #cbd5e1; }
-    details[open] { border-color: var(--accent-border); }
-    summary {
-      list-style: none;
-      font-weight: 700;
-      font-size: 16px;
-      cursor: pointer;
-      padding: 18px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      color: var(--ink);
-    }
-    summary::-webkit-details-marker { display: none; }
-    summary::after {
-      content: '+';
-      font-size: 22px;
-      font-weight: 500;
-      color: var(--muted);
-      line-height: 1;
-      transition: transform .2s ease, color .15s ease;
-    }
-    details[open] summary::after {
-      transform: rotate(45deg);
-      color: var(--accent);
-    }
-    details p {
-      margin: 0;
-      padding: 0 22px 20px;
-      color: var(--ink-2);
-      font-size: 15px;
-      line-height: 1.65;
-    }
-
-    /* Bottom CTA Band */
-    .band {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-      color: #fff;
-      border-radius: 24px;
-      padding: 48px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: var(--shadow-lg);
-    }
-    .band::after {
-      content: '';
-      position: absolute;
-      width: 340px;
-      height: 340px;
-      right: -80px;
-      top: -120px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(79, 70, 229, .38), transparent 70%);
-      pointer-events: none;
-    }
-    .band > * { position: relative; z-index: 1; }
-    .band h2 { color: #fff; margin: 0 0 8px; }
-    .band p { margin: 0; color: #cbd5e1; font-size: 16.5px; }
-
-    /* Footer */
-    footer {
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-      padding: 40px 0 48px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.7;
-    }
-    .foot {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px 48px;
-      justify-content: space-between;
-      align-items: flex-start;
-    }
-    footer a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
-    footer a:hover { color: var(--accent); text-decoration: underline; }
-    footer .links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
-
-    /* Responsive */
-    @media (max-width: 920px) {
-      .hero { grid-template-columns: 1fr; padding-top: 44px; padding-bottom: 52px; gap: 40px; }
-      .grid, .steps, .pricing { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 760px) {
-      .nav-links a.plain { display: none; }
-    }
-    @media (max-width: 640px) {
-      .wrap { padding: 0 18px; }
-      .nav { height: 60px; }
-      .brand { font-size: 17px; gap: 8px; }
-      .brand .logo { width: 30px; height: 30px; }
-      .nav-actions .btn-primary { display: none; }
-      .hero { padding-top: 32px; padding-bottom: 44px; }
-      h1 { font-size: 31px; line-height: 1.13; letter-spacing: -.025em; margin: 16px 0 14px; }
-      .lead { font-size: 16px; margin-bottom: 24px; }
-      .cta { flex-direction: column; }
-      .cta .btn { width: 100%; height: 50px; }
-      .trust { flex-direction: column; gap: 8px; margin-top: 20px; }
-      .phone { width: 280px; border-radius: 38px; padding: 9px; }
-      .screen { border-radius: 30px; }
-      .tile { padding: 10px; }
-      .tile b { font-size: 16.5px; }
-      section { padding: 52px 0; }
-      h2 { font-size: 25px; letter-spacing: -.02em; }
-      .section-head { margin-bottom: 26px; }
-      .section-head p { font-size: 15.5px; }
-      .grid, .steps, .pricing, .split { grid-template-columns: 1fr; gap: 14px; }
-      .card, .step, .price, .split .card { padding: 22px; }
-      .band { padding: 28px 22px; border-radius: 20px; }
-      .band .cta { width: 100%; }
-      .foot { flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
-    }
-
-    /* Dark mode: follows the phone or computer setting */
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0b1020;
-        --surface: #121a2e;
-        --ink: #e8ecf5;
-        --ink-2: #b4bdd0;
-        --muted: #8c96ab;
-        --accent: #7c74ff;
-        --accent-dark: #6a61f5;
-        --accent-soft: rgba(124, 116, 255, .14);
-        --accent-border: rgba(124, 116, 255, .35);
-        --line: #222c44;
-        --wa: #22a85a;
-        --wa-dark: #1c9650;
-        --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
-        --shadow-md: 0 12px 30px -8px rgba(0, 0, 0, .5);
-        --shadow-lg: 0 32px 64px -16px rgba(0, 0, 0, .7), 0 12px 24px -8px rgba(124, 116, 255, .18);
+        --bg: #0d1124; --surface: #171d36; --ink: #eceef8; --ink-2: #bcc2d8; --muted: #9aa2bd; --line: #2a3254;
+        --accent-dark: #c5c1ff; --accent-soft: #2a2766; --ok: #5bd6a3; --no: #ff8f6b;
+        --wa-bg: #0f3b2a; --wa-ink: #cdf3e0; --sand: #4a3608; --sand-ink: #ffe3a3;
       }
-      header { background: rgba(11, 16, 32, .85); border-bottom-color: var(--line); }
-      .hero-wrap {
-        background:
-          radial-gradient(60% 55% at 85% 20%, rgba(124, 116, 255, .16), transparent 70%),
-          radial-gradient(50% 45% at 10% 10%, rgba(34, 168, 90, .08), transparent 65%),
-          linear-gradient(180deg, #0e1528 0%, var(--bg) 100%);
-      }
-      .btn-primary { background: #5b52f0; box-shadow: 0 6px 16px -4px rgba(91, 82, 240, .5); }
-      .btn-primary:hover { background: #4f46e5; }
-      .btn-ghost:hover { background: #18223a; border-color: #2e3a57; }
-      .pill { color: #c9c5ff; }
-      .eyebrow { color: #a5a0ff; }
-      .phone { background: linear-gradient(145deg, #2a344d 0%, #1a2236 100%); box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(255, 255, 255, .1); }
-      .screen { background: #0f1629; }
-      .notch { background: #000; }
-      .tile, .row { background: #16203a; border-color: #243050; }
-      .tile.accent { background: linear-gradient(135deg, #5b52f0 0%, #4338ca 100%); }
-      .tag.paid { background: rgba(34, 197, 94, .16); color: #6ee7a0; }
-      .tag.due { background: rgba(239, 68, 68, .16); color: #fca5a5; }
-      .wa-msg { background: #133a26; border-color: #1d5236; color: #d4f5df; }
-      .wa-meta { color: #8fd3a7; }
-      .wa-ticks { color: #60a5fa; }
-      .icon.wa { background: rgba(34, 168, 90, .14); border-color: rgba(34, 168, 90, .35); color: #4ade80; }
-      .step::before { background: var(--accent); color: #fff; }
-      .split .card.school::before { background: #94a3b8; }
-      details:hover { border-color: #2e3a57; }
-      .price.pop { box-shadow: 0 18px 36px -14px rgba(124, 116, 255, .35); }
-      .band { background: linear-gradient(135deg, #151d35 0%, #231f5c 100%); border: 1px solid var(--line); }
-      footer { background: #0e1528; }
-      a { color: #a5a0ff; }
-      .btn, .btn:hover { color: inherit; }
-      .btn-primary, .btn-primary:hover, .btn-wa, .btn-wa:hover { color: #fff; }
-      .btn-ghost { color: var(--ink); }
-      footer a { color: var(--ink-2); }
-      footer a:hover { color: #a5a0ff; }
     }
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    h1, h2, h3, p, ul { margin: 0; }
+    h1, h2, h3 { line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
+    h2 { font-size: clamp(28px, 3.8vw, 44px); }
+    h3 { font-size: 22px; letter-spacing: -.02em; line-height: 1.25; }
+    ul { padding: 0; list-style: none; }
+    a { color: var(--accent-dark); text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 8px; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 max(20px, 3vw); }
+    section { padding: clamp(48px, 7vw, 96px) 0; }
+    .head { max-width: 720px; margin-bottom: clamp(24px, 4vw, 44px); }
+    .head p { margin-top: 14px; font-size: 18px; color: var(--ink-2); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 14px; font: inherit; font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .15s, background-color .15s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn svg { width: 20px; height: 20px; }
+    .btn.sm { min-height: 44px; padding: 0 16px; font-size: 15px; border-radius: 12px; }
+    .btn-sun { background: var(--sun); color: var(--sun-ink); } .btn-sun:hover { background: #ffd566; }
+    .btn-line { background: #3d35c4; color: #fff; } .btn-line:hover { background: #352eae; }
+    .btn-soft { background: var(--accent-soft); color: var(--accent-dark); }
+    .btn-main { background: var(--accent); color: #fff; }
+
+    /* Header and hero: one indigo field */
+    header { position: sticky; top: 0; z-index: 20; background: var(--accent); color: #fff; }
+    .nav { display: flex; align-items: center; gap: 28px; height: 72px; }
+    .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; color: #fff; font-weight: 800; font-size: 20px; letter-spacing: -.025em; text-decoration: none; }
+    .nav a.plain { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; }
+    .nav a.plain:hover { text-decoration: underline; }
+    .hero-field { background: var(--accent); color: #fff; overflow: hidden; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding-top: clamp(28px, 5vw, 64px); }
+    .hero-copy { padding-bottom: clamp(36px, 6vw, 88px); }
+    h1 { font-size: clamp(37px, 5vw, 62px); letter-spacing: -.045em; line-height: 1.05; } h1 span { display: block; }
+    .lead { margin: 22px 0 30px; max-width: 33em; font-size: clamp(17px, 1.5vw, 20px); color: #e9e7ff; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .trust { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 28px; font-weight: 600; font-size: 15px; }
+    .trust li { display: flex; align-items: center; gap: 8px; } .trust svg { width: 17px; height: 17px; color: var(--sun); }
+
+    .stage { position: relative; align-self: end; display: flex; justify-content: center; padding-top: 12px; }
+    .phone { width: min(100%, 348px); border: 10px solid #0e1325; border-bottom: 0; border-radius: 46px 46px 0 0; background: #f1f2f9; color: #0e1325; overflow: hidden; font-size: 13px; line-height: 1.35; }
+    .p-top { padding: 22px 20px 20px; background: var(--deep); color: #fff; border-radius: 0 0 24px 24px; }
+    .p-top b { display: block; font-size: 16px; }
+    .p-top span { color: #d9d7ff; font-size: 12px; }
+    .p-money { display: flex; align-items: flex-end; gap: 14px; margin-top: 14px; }
+    .p-money strong { display: block; font-size: 27px; letter-spacing: -.03em; line-height: 1.2; }
+    .p-bars { flex: 1; display: flex; align-items: flex-end; gap: 5px; height: 54px; }
+    .p-bars i { flex: 1; border-radius: 4px; background: #fff; } .p-bars i:last-child { background: linear-gradient(#5b52c9 25%, var(--sun) 25%); }
+    .p-body { display: grid; gap: 12px; padding: 14px 16px 22px; }
+    .p-card { padding: 12px 14px 4px; border-radius: 16px; background: #fff; }
+    .p-card > b { font-size: 14px; }
+    .p-todo { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid #e6e8f0; } .p-card > b + .p-todo { margin-top: 8px; }
+    .p-todo small { display: block; font-size: 12px; color: #5b6175; }
+    .p-todo em { padding: 8px 12px; border-radius: 10px; background: #e9e7fd; color: #3730a3; font-style: normal; font-weight: 700; white-space: nowrap; } .p-todo em.sun { background: var(--sun); color: var(--sun-ink); }
+    .p-classes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .p-classes span { padding: 9px 11px; border-radius: 13px; font-size: 12px; color: #2f3448; } .p-classes b { display: block; font-size: 20px; letter-spacing: -.03em; line-height: 1.2; }
+    .t0 { background: #ffe9b8; } .t0 b { color: #7a4d00; } .t1 { background: #ffd9cc; } .t1 b { color: #8f2f10; } .t2 { background: #cdeedd; } .t2 b { color: #0a5c42; }
+    .bubble { padding: 13px 16px; border-radius: 4px 18px 18px 18px; background: #fff; color: #14241c; font-size: 14.5px; line-height: 1.45; }
+    .bubble b { display: block; } .bubble .pay { color: #3730a3; font-weight: 700; } .bubble small { display: block; margin-top: 4px; font-size: 12px; color: #46605a; }
+    .float { position: absolute; left: -34px; bottom: 28px; width: 236px; box-shadow: 0 14px 30px rgba(14, 19, 37, .32); }
+    .sample { padding: 10px 0; background: var(--deep); color: #d9d7ff; font-size: 13px; text-align: center; }
+
+    /* Features: each one shows the thing itself */
+    .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+    .cell { grid-column: span 4; display: flex; flex-direction: column; gap: 10px; padding: clamp(22px, 2.6vw, 34px); border-radius: 26px; background: var(--surface); }
+    .cell > p { color: var(--ink-2); }
+    .cell .show { margin-top: auto; padding-top: 16px; }
+    .wide { grid-column: span 7; } .mid { grid-column: span 5; }
+
+    .kids { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .kids button { min-height: 62px; padding: 8px 10px; border: 0; border-radius: 14px; background: var(--wa-bg); color: var(--wa-ink); font: inherit; font-size: 14px; font-weight: 700; line-height: 1.3; text-align: left; cursor: pointer; transition: background-color .15s; }
+    .kids small { display: block; font-size: 12.5px; font-weight: 500; }
+    .kids button[aria-pressed="true"] { background: var(--red); color: #fff; }
+    .told { display: grid; gap: 8px; margin-top: 14px; padding: 16px; min-height: 150px; align-content: start; border-radius: 18px; background: var(--wa-bg); color: var(--wa-ink); }
+    .told > strong { font-size: 15px; }
+
+    .due { background: var(--accent); color: #fff; } .due > p { color: #e9e7ff; }
+    .split-bar { display: flex; border-radius: 16px; overflow: hidden; line-height: 1.3; }
+    .split-bar div { padding: 14px 16px; font-size: 13px; } .split-bar b { display: block; font-size: 20px; letter-spacing: -.02em; }
+    .split-bar .in { flex: 3; background: #fff; color: #0e1325; } .split-bar .out { flex: 2; background: var(--sun); color: var(--sun-ink); }
+    .rows li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid #7a73f0; font-weight: 600; } .rows li:last-child { border: 0; padding-bottom: 0; }
+    .rows small { display: block; font-size: 13px; font-weight: 500; color: #dcd9ff; }
+    .tag { padding: 4px 11px; border-radius: 99px; background: #fff; color: #0a5c42; font-size: 13px; font-weight: 700; white-space: nowrap; } .tag.no { background: var(--sun); color: var(--sun-ink); }
+
+    .green { background: var(--wa); color: #fff; } .green > p { color: #dcf7ea; }
+    .track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; font-size: 14px; font-weight: 700; }
+    .track span { padding-top: 8px; border-top: 4px solid #fff; }
+
+    .slip { padding: 18px; border-radius: 6px; background: #fff; color: #0e1325; font-size: 14px; border: 1px solid #dfe2ee; }
+    .slip div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; } .slip div:first-child { border-bottom: 2px solid var(--accent); padding-bottom: 9px; margin-bottom: 5px; } .slip div:last-child { border-top: 1px dashed #b9bdd0; margin-top: 5px; padding-top: 9px; font-weight: 800; }
+    .payline { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 14px; background: var(--accent-soft); color: var(--accent-dark); font-weight: 700; } .payline + .payline { margin-top: 8px; }
+    .payline svg { width: 20px; flex: none; } .payline span { margin-left: auto; }
+    .can li { display: flex; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-weight: 600; } .can svg { width: 18px; height: 18px; flex: none; margin-top: 4px; color: var(--ok); } .can .x svg { color: var(--no); }
+
+    /* Coaching / schools */
+    .who { background: var(--surface); }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .pair > div { padding: clamp(24px, 3.4vw, 44px); border-radius: 26px; }
+    .pair h3 { font-size: clamp(24px, 2.6vw, 32px); }
+    .pair .co { background: var(--sand); color: var(--sand-ink); } .pair .sc { background: var(--accent-soft); color: var(--accent-dark); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 14px; }
+    .chips span { padding: 9px 14px; border-radius: 12px; background: var(--surface); color: var(--ink); font-weight: 700; font-size: 14px; }
+    .pair li { display: flex; gap: 12px; padding: 7px 0; font-size: 17px; font-weight: 600; } .pair li svg { width: 19px; height: 19px; flex: none; margin-top: 4px; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); counter-reset: s; border-top: 3px solid var(--ink); }
+    .steps li { counter-increment: s; padding: 24px 28px 0 0; } .steps li + li { padding-left: 28px; border-left: 1px solid var(--line); }
+    .steps li::before { content: counter(s); display: block; margin-bottom: 14px; font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -.05em; color: var(--accent-dark); }
+    .steps p { margin-top: 8px; color: var(--ink-2); }
+
+    /* Pricing */
+    .price-field { background: var(--surface); }
+    .pick { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px 40px; align-items: center; margin-bottom: 24px; padding: clamp(20px, 2.6vw, 30px); border-radius: 26px; background: var(--bg); }
+    .plan-tabs { display: flex; gap: 4px; padding: 5px; border-radius: 16px; background: var(--surface); }
+    .plan-tabs button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: transparent; color: var(--ink-2); font: inherit; font-weight: 700; cursor: pointer; }
+    .plan-tabs button[aria-selected="true"] { background: var(--accent); color: #fff; }
+    .pick label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-weight: 700; } .pick output { font-size: 20px; letter-spacing: -.02em; }
+    .pick input { width: 100%; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+    .plans { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; } .plans[hidden] { display: none; }
+    .price { display: flex; flex-direction: column; gap: 4px; padding: 22px 20px 20px; border-radius: 22px; background: var(--bg); font-size: 15px; }
+    .price h3 { font-size: 18px; } .price .badge { height: 26px; font-size: 13px; font-weight: 700; color: var(--accent-dark); }
+    .price .amt { font-size: 32px; font-weight: 800; letter-spacing: -.04em; line-height: 1.25; } .price .amt small { font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+    .price .yr { font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+    .price ul { flex: 1; margin: 12px 0 18px; } .price li { padding: 4px 0; line-height: 1.4; } .price li b { font-size: 17px; }
+    .price .btn { min-height: 48px; padding: 0 12px; font-size: 15px; }
+    .price.fit { background: var(--accent); color: #fff; } .price.fit :is(.badge, .yr, small) { color: #e4e2ff; } .price.fit .btn { background: var(--sun); color: var(--sun-ink); }
+    .note { margin-top: 22px; color: var(--ink-2); }
+
+    /* Questions */
+    .faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 6vw, 88px); }
+    .faq .btn { margin-top: 22px; } .faq .side p { margin-top: 14px; color: var(--ink-2); font-size: 18px; }
+    details { border-bottom: 1px solid var(--line); } details:first-child { border-top: 3px solid var(--ink); }
+    summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; font-size: 18px; font-weight: 700; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; font-size: 28px; font-weight: 500; line-height: 1; color: var(--accent-dark); transition: transform .2s; } details[open] summary::after { transform: rotate(45deg); }
+    details p { padding: 0 40px 22px 0; color: var(--ink-2); }
+
+    .end { background: var(--accent); color: #fff; }
+    .end .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+    .end h2 { font-size: clamp(34px, 5vw, 60px); letter-spacing: -.04em; } .end p { margin-top: 12px; font-size: 18px; color: #e9e7ff; }
+    footer { padding: 44px 0 52px; background: var(--deep); color: #d9d7ff; font-size: 15px; line-height: 1.75; }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 48px; } footer strong { color: #fff; } footer a { color: #fff; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 0 24px; align-content: start; } footer .links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+    @media (max-width: 1080px) {
+      .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .cell { grid-column: span 6; } .wide, .mid { grid-column: span 12; }
+      .float { left: 0; }
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: minmax(0, 1fr); } .hero-copy { padding-bottom: 12px; }
+      .float { left: max(0px, calc(50% - 212px)); }
+      .pair, .faq, .steps, .pick { grid-template-columns: minmax(0, 1fr); }
+      .steps li, .steps li + li { display: grid; grid-template-columns: 56px minmax(0, 1fr); padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--line); } .steps li::before { grid-row: span 2; font-size: 48px; }
+      .plan-tabs button { flex: 1; padding: 0 10px; }
+    }
+    @media (max-width: 760px) { .nav a.hide { display: none; } .nav { gap: 16px; height: 64px; } }
+    @media (max-width: 600px) {
+      body { font-size: 16px; } .brand { font-size: 18px; gap: 8px; } .brand .logo { width: 30px; }
+      .cta .btn { width: 100%; }
+      .cell { grid-column: span 12; border-radius: 22px; }
+      .kids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .phone { width: 300px; } .float { bottom: 22px; width: 206px; font-size: 13.5px; }
+      /* Plans become short rows, so all five fit without a long scroll */
+      .plans { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .price { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 16px 18px; align-items: baseline; }
+      .price .badge { grid-column: 1 / -1; height: auto; } .price .badge:empty { display: none; }
+      .price .amt { font-size: 24px; text-align: right; } .price ul { grid-column: 1; margin: 0; font-size: 14px; } .price li { padding: 1px 0; } .price li b { font-size: 15px; } .price .yr { grid-column: 2; grid-row: auto; max-width: 118px; text-align: right; }
+      .price .btn { grid-column: 1 / -1; margin-top: 10px; } .price:not(.fit) .btn { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
   </style>
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="/">
-      <svg class="logo" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
-        <path d="M4 11 Q15 7 24 12 Q33 7 44 11 V38 Q33 34 24 39 Q15 34 4 38 Z" fill="#4F46E5"/>
-        <path d="M15 24 L21.5 30.5 L33.5 18.5" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      ClassKendra
-    </a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a class="plain" href="#features">Features</a>
-      <a class="plain" href="#pricing">Pricing</a>
-      <a class="plain" href="#faq">FAQ</a>
-    </nav>
-    <div class="nav-actions">
-      <a class="btn btn-ghost btn-sm" href="https://app.classkendra.com/login">Login</a>
-      <a class="btn btn-primary btn-sm" href="https://app.classkendra.com/login">Start free</a>
-    </div>
+    <a class="brand" href="/"><svg class="logo" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path d="M4 11 Q15 7 24 12 Q33 7 44 11 V38 Q33 34 24 39 Q15 34 4 38 Z" fill="#fff"/><path d="M15 24 L21.5 30.5 L33.5 18.5" fill="none" stroke="#4F46E5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg> ClassKendra</a>
+    <a class="plain hide" href="#features">Features</a>
+    <a class="plain hide" href="#pricing">Pricing</a>
+    <a class="plain hide" href="#faq">FAQ</a>
+    <a class="plain" href="https://app.classkendra.com/login">Login</a>
+    <a class="btn btn-sun sm" href="https://app.classkendra.com/login">Start free</a>
   </div>
 </header>
 
 <main>
-  <div class="hero-wrap">
+  <div class="hero-field">
     <div class="wrap hero">
-      <div>
-        <span class="pill">For schools and coaching centres</span>
-        <h1>Collect fees on time. Mark attendance in seconds.</h1>
-        <p class="lead">ClassKendra sends parents fee reminders, receipts and absent alerts on WhatsApp, and lets them pay online. Run everything from your phone, in English or हिंदी.</p>
+      <div class="hero-copy">
+        <h1><span>Collect fees on time.</span> <span>Mark attendance in seconds.</span></h1>
+        <p class="lead">For schools and coaching centres. ClassKendra sends parents fee reminders, receipts and absent alerts on WhatsApp, and lets them pay online. Run everything from your phone, in English or हिंदी.</p>
         <div class="cta">
-          <a class="btn btn-primary" href="https://app.classkendra.com/login">
-            Start free trial
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn-wa" href="https://wa.me/919161495113?text=Hi%2C%20I%20want%20to%20know%20about%20ClassKendra" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
-            WhatsApp us
-          </a>
+          <a class="btn btn-sun" href="https://app.classkendra.com/login">Start free trial</a>
+          <a class="btn btn-line" href="https://wa.me/919161495113?text=Hi%2C%20I%20want%20to%20know%20about%20ClassKendra" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg> WhatsApp us</a>
         </div>
-        <div class="trust">
-          <span>Set up in about 5 minutes</span>
-          <span>No training needed</span>
-          <span>Works on any phone</span>
-        </div>
+        <ul class="trust">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Set up in about 5 minutes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No training needed</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Works on any phone</li>
+        </ul>
       </div>
 
-      <div class="phone-stage" aria-hidden="true">
-        <div class="phone">
-          <div class="screen">
-            <div class="status-bar"><span>9:41</span><span class="notch"></span><span>4G ▮▮</span></div>
-            <div class="s-head">Good morning 👋</div>
-            <div class="s-title">Sunrise Coaching</div>
-            <div class="tiles">
-              <div class="tile accent"><small>Collected this month</small><b>₹1,84,500</b></div>
-              <div class="tile"><small>Pending</small><b>₹42,000</b></div>
-              <div class="tile"><small>Present today</small><b>212 / 230</b></div>
-              <div class="tile"><small>Late fees</small><b>14</b></div>
+      <div class="stage" role="img" aria-label="The ClassKendra home screen on a phone: money collected this month, what to do today and each class, with a WhatsApp fee reminder a parent receives">
+        <div class="phone" aria-hidden="true">
+          <div class="p-top">
+            <b>Sunrise Public School</b><span>Thursday, 24 December</span>
+            <div class="p-money"><div><span>Collected in December</span><strong>₹3,09,600</strong><span>75% of ₹4,12,600</span></div><div class="p-bars"><i style="height:90%"></i><i style="height:92%"></i><i style="height:95%"></i><i style="height:97%"></i><i style="height:100%"></i></div></div>
+          </div>
+          <div class="p-body">
+            <div class="p-card"><b>To do today</b>
+              <div class="p-todo"><div><strong>45 students are late</strong><small>₹1,15,400 overdue</small></div><em class="sun">See list</em></div>
+              <div class="p-todo"><div><strong>2 registers not marked</strong><small>9 · A and 10 · A</small></div><em>Mark now</em></div>
             </div>
-            <div class="row"><div><strong>Aarav Sharma</strong><span class="sub">Class 8 · A</span></div><span class="tag paid">Paid</span></div>
-            <div class="row"><div><strong>Priya Verma</strong><span class="sub">JEE Batch · Evening</span></div><span class="tag due">₹2,500 due</span></div>
-            <div class="row"><div><strong>Rohan Gupta</strong><span class="sub">Class 10 · B</span></div><span class="tag paid">Paid</span></div>
-            <div class="wa-msg">
-              Dear parent, ₹2,500 tuition fee for Priya is due on 10 Dec. Pay here: app.classkendra.com/pay/…
-              <div class="wa-meta"><span>Sunrise Coaching</span><span>10:02 <span class="wa-ticks">✓✓</span></span></div>
+            <div class="p-classes"><span class="t0"><b>5A</b>28 / 30</span><span class="t1"><b>5B</b>25 / 28</span><span class="t2"><b>6A</b>30 / 32</span></div>
+            <div class="p-card"><b>Recent payments</b>
+              <div class="p-todo"><div><strong>Diya Sharma</strong><small>5 · A, UPI</small></div><strong>₹1,800</strong></div>
+              <div class="p-todo"><div><strong>Arjun Patel</strong><small>9 · A, cash</small></div><strong>₹2,700</strong></div>
             </div>
           </div>
         </div>
+        <div class="bubble float" aria-hidden="true"><b>Sunrise Public School</b>Priya's fees of ₹2,500 are due (due 10/12). <span class="pay">Pay here</span><small>On the parent's WhatsApp, 10:02</small></div>
       </div>
     </div>
   </div>
+  <p class="sample">The school, names and amounts on this page are examples.</p>
 
   <section id="features">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Features</span>
+      <div class="head">
         <h2>Everything you do with a register and a diary, now on your phone</h2>
         <p>Built for Indian schools and coaching centres, with the way you already work.</p>
       </div>
-      <div class="grid">
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12M6 9h12M9 4c4 0 6 2 6 5s-2 5-6 5H6l8 6"/></svg></div>
+      <div class="bento">
+        <div class="cell wide">
+          <h3>Attendance in seconds</h3>
+          <p>Everyone is present by default. Tap the absent students and save. Parents of absent students get an alert. <strong>Try it: tap a name.</strong></p>
+          <div class="show">
+            <div class="kids" role="group" aria-label="Class 8 · A, example register">
+              <button type="button" aria-pressed="false" data-kid="Aarav">Aarav<small>Present</small></button>
+              <button type="button" aria-pressed="false" data-kid="Priya">Priya<small>Present</small></button>
+              <button type="button" aria-pressed="true" data-kid="Rohan">Rohan<small>Absent</small></button>
+              <button type="button" aria-pressed="false" data-kid="Diya">Diya<small>Present</small></button>
+              <button type="button" aria-pressed="false" data-kid="Kabir">Kabir<small>Present</small></button>
+              <button type="button" aria-pressed="false" data-kid="Sara">Sara<small>Present</small></button>
+              <button type="button" aria-pressed="false" data-kid="Vivaan">Vivaan<small>Present</small></button>
+              <button type="button" aria-pressed="false" data-kid="Meera">Meera<small>Present</small></button>
+            </div>
+            <div class="told" aria-live="polite"><strong id="told-title">1 parent gets this on WhatsApp</strong><div class="bubble" id="told-msg">Namaste! Rohan was absent at Sunrise Public School today.</div></div>
+          </div>
+        </div>
+        <div class="cell mid due">
           <h3>Fee collection</h3>
           <p>Monthly, quarterly, term or yearly fees, transport and admission fees, part payments and discounts. See who has paid and who hasn't at a glance.</p>
+          <div class="show">
+            <div class="split-bar"><div class="in">Collected<b>₹3,09,600</b></div><div class="out">Pending<b>₹1,03,000</b></div></div>
+            <ul class="rows" style="margin-top:10px">
+              <li><span>Aarav Sharma<small>Class 8 · A</small></span><span class="tag">Paid</span></li>
+              <li><span>Priya Verma<small>JEE Batch, evening</small></span><span class="tag no">₹2,500 due</span></li>
+              <li><span>Rohan Gupta<small>Class 10 · B</small></span><span class="tag">Paid</span></li>
+            </ul>
+          </div>
         </div>
-        <div class="card">
-          <div class="icon wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20.5l1.5-5A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg></div>
+        <div class="cell mid green">
           <h3>WhatsApp reminders</h3>
           <p>One tap sends every family a reminder listing what's unpaid. Track each message: sent, delivered, read.</p>
+          <div class="show"><div class="bubble"><b>Sunrise Public School</b>Priya's fees of ₹2,500 are due. <span class="pay">Pay here</span></div><div class="track"><span>Sent</span><span>Delivered</span><span>Read</span></div></div>
         </div>
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></div>
-          <h3>Parents pay online</h3>
-          <p>Every reminder has a payment link. Parents pay by UPI or card, and the receipt reaches them automatically.</p>
-        </div>
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2.5"/><path d="M9 3v3M15 3v3M8.5 13l2.5 2.5 4.5-4.5"/></svg></div>
-          <h3>Attendance in seconds</h3>
-          <p>Everyone is present by default. Tap the absent students and save. Parents of absent students get an alert.</p>
-        </div>
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+        <div class="cell wide">
           <h3>Receipts and reports</h3>
           <p>Numbered receipts to print or share on WhatsApp. Monthly collection report by class, batch and payment mode, with Excel download.</p>
+          <div class="show"><div class="slip"><div><strong>Sunrise Public School</strong><span>R-2026-0042</span></div><div><span>Tuition fee, November</span><span>₹3,000</span></div><div><span>Tuition fee, December</span><span>₹3,000</span></div><div><span>Total paid by UPI</span><span>₹6,000</span></div></div></div>
         </div>
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.5A5 5 0 0 1 21.5 19"/></svg></div>
+        <div class="cell wide">
           <h3>Staff and teachers</h3>
           <p>Office staff and teachers sign in with their own number. Teachers see only their own classes, never your fee figures.</p>
+          <div class="show"><ul class="can"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Teachers mark attendance for their own classes</li><li class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg> Teachers can't see fees, payments or reports</li></ul></div>
+        </div>
+        <div class="cell mid">
+          <h3>Parents pay online</h3>
+          <p>Every reminder has a payment link. Parents pay by UPI or card, and the receipt reaches them automatically.</p>
+          <div class="show"><div class="payline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Paid by UPI <span>₹2,500</span></div><div class="payline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Receipt sent <span>R-2026-0043</span></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="alt">
+  <section class="who">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Who it's for</span>
-        <h2>One app, for coaching and for schools</h2>
-      </div>
-      <div class="split">
-        <div class="card">
+      <div class="head"><h2>One app, for coaching and for schools</h2></div>
+      <div class="pair">
+        <div class="co">
           <h3>Coaching and tuition centres</h3>
-          <ul class="check-list">
-            <li>Batches with days and timings</li>
-            <li>One monthly fee per batch, or your own fee heads</li>
-            <li>Sibling and scholarship discounts</li>
-            <li>Free for up to 25 students</li>
+          <div class="chips" aria-hidden="true"><span>Class 10 Maths, 4:00 PM</span><span>JEE Batch A, 7:00 AM</span></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Batches with days and timings</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>One monthly fee per batch, or your own fee heads</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Sibling and scholarship discounts</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free for up to 25 students</span></li>
           </ul>
         </div>
-        <div class="card school">
+        <div class="sc">
           <h3>Schools</h3>
-          <ul class="check-list">
-            <li>Classes with sections (Class 8 · A)</li>
-            <li>Tuition, transport, annual and exam fees</li>
-            <li>Promote every class to the next one in one go</li>
-            <li>Staff attendance and leave</li>
+          <div class="chips" aria-hidden="true"><span>5 · A</span><span>5 · B</span><span>8 · A</span><span>10 · A</span></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Classes with sections (Class 8 · A)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tuition, transport, annual and exam fees</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Promote every class to the next one in one go</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Staff attendance and leave</span></li>
           </ul>
         </div>
       </div>
@@ -848,146 +356,128 @@
 
   <section>
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">How it works</span>
-        <h2>Start today, in three steps</h2>
-      </div>
-      <div class="steps">
-        <div class="step"><h3>Sign in with your mobile</h3><p>No password. Enter your number and the 6-digit code.</p></div>
-        <div class="step"><h3>Add classes and students</h3><p>Add them one by one, upload a list, or send us a photo of your register on WhatsApp.</p></div>
-        <div class="step"><h3>Set fees and go</h3><p>Choose your fee heads and due day. Reminders and receipts go out on their own.</p></div>
-      </div>
+      <div class="head"><h2>Start today, in three steps</h2></div>
+      <ol class="steps" style="list-style:none;margin:0;padding:0">
+        <li><h3>Sign in with your mobile</h3><p>No password. Enter your number and the 6-digit code.</p></li>
+        <li><h3>Add classes and students</h3><p>Add them one by one, upload a list, or send us a photo of your register on WhatsApp.</p></li>
+        <li><h3>Set fees and go</h3><p>Choose your fee heads and due day. Reminders and receipts go out on their own.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section id="pricing" class="alt">
+  <section id="pricing" class="price-field">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Pricing</span>
+      <div class="head">
         <h2>Simple pricing, by the number of students</h2>
         <p>Every plan has fees, attendance, receipts, reports and online payments. Pick your size.</p>
       </div>
-      <div class="plan-tabs" role="tablist" aria-label="Institution type">
-        <button type="button" role="tab" id="tab-coaching" aria-controls="plans-coaching" aria-selected="true">Coaching &amp; tuition</button>
-        <button type="button" role="tab" id="tab-school" aria-controls="plans-school" aria-selected="false">Schools</button>
+      <div class="pick">
+        <div class="plan-tabs" role="tablist" aria-label="Institution type">
+          <button type="button" role="tab" id="tab-coaching" aria-controls="plans-coaching" aria-selected="true">Coaching &amp; tuition</button>
+          <button type="button" role="tab" id="tab-school" aria-controls="plans-school" aria-selected="false">Schools</button>
+        </div>
+        <div>
+          <label for="count">How many students do you have? <output id="count-out" for="count">180 students</output></label>
+          <input id="count" type="range" min="10" max="1000" step="10" value="180">
+        </div>
       </div>
-      <div class="pricing plans" id="plans-coaching" role="tabpanel" aria-labelledby="tab-coaching">
-        <div class="price">
+      <div class="plans" id="plans-coaching" role="tabpanel" aria-labelledby="tab-coaching">
+        <div class="price" data-max="25">
+          <span class="badge" data-badge=""></span>
           <h3>Free</h3>
           <div class="amt">₹0<small> forever</small></div>
+          <ul><li><b>Up to 25 students</b></li><li>100 WhatsApp messages a month</li></ul>
           <p class="yr">No card needed</p>
-          <ul class="plan-feat">
-            <li>Up to 25 students</li>
-            <li>100 WhatsApp messages a month</li>
-          </ul>
-          <a class="btn btn-ghost" href="https://app.classkendra.com/login">Start free</a>
+          <a class="btn btn-soft" href="https://app.classkendra.com/login">Start free</a>
         </div>
-        <div class="price">
+        <div class="price" data-max="50">
+          <span class="badge" data-badge=""></span>
           <h3>Tuition Lite</h3>
           <div class="amt">₹199<small> /month</small></div>
+          <ul><li><b>Up to 50 students</b></li><li>400 WhatsApp messages a month</li></ul>
           <p class="yr">or ₹1,990 /year (2 months free)</p>
-          <ul class="plan-feat">
-            <li>Up to 50 students</li>
-            <li>400 WhatsApp messages a month</li>
-          </ul>
-          <a class="btn btn-ghost" href="https://app.classkendra.com/login">Start free trial</a>
+          <a class="btn btn-soft" href="https://app.classkendra.com/login">Start free trial</a>
         </div>
-        <div class="price">
+        <div class="price" data-max="100">
+          <span class="badge" data-badge=""></span>
           <h3>Starter</h3>
           <div class="amt">₹399<small> /month</small></div>
+          <ul><li><b>Up to 100 students</b></li><li>800 WhatsApp messages a month</li></ul>
           <p class="yr">or ₹3,990 /year (2 months free)</p>
-          <ul class="plan-feat">
-            <li>Up to 100 students</li>
-            <li>800 WhatsApp messages a month</li>
-          </ul>
-          <a class="btn btn-ghost" href="https://app.classkendra.com/login">Start free trial</a>
+          <a class="btn btn-soft" href="https://app.classkendra.com/login">Start free trial</a>
         </div>
-        <div class="price pop">
-          <span class="pop-badge">Most popular</span>
+        <div class="price" data-max="300">
+          <span class="badge" data-badge="Most popular">Most popular</span>
           <h3>Growth</h3>
           <div class="amt">₹999<small> /month</small></div>
+          <ul><li><b>Up to 300 students</b></li><li>2,000 WhatsApp messages a month</li></ul>
           <p class="yr">or ₹9,990 /year (2 months free)</p>
-          <ul class="plan-feat">
-            <li>Up to 300 students</li>
-            <li>2,000 WhatsApp messages a month</li>
-          </ul>
-          <a class="btn btn-primary" href="https://app.classkendra.com/login">Start free trial</a>
+          <a class="btn btn-soft" href="https://app.classkendra.com/login">Start free trial</a>
         </div>
-        <div class="price">
+        <div class="price" data-max="600">
+          <span class="badge" data-badge=""></span>
           <h3>Pro</h3>
           <div class="amt">₹1,499<small> /month</small></div>
+          <ul><li><b>Up to 600 students</b></li><li>3,000 WhatsApp messages a month</li></ul>
           <p class="yr">or ₹14,990 /year (2 months free)</p>
-          <ul class="plan-feat">
-            <li>Up to 600 students</li>
-            <li>3,000 WhatsApp messages a month</li>
-          </ul>
-          <a class="btn btn-ghost" href="https://app.classkendra.com/login">Start free trial</a>
+          <a class="btn btn-soft" href="https://app.classkendra.com/login">Start free trial</a>
         </div>
       </div>
-      <div class="pricing plans" id="plans-school" role="tabpanel" aria-labelledby="tab-school" hidden>
-        <div class="price">
+      <div class="plans" id="plans-school" role="tabpanel" aria-labelledby="tab-school" hidden>
+        <div class="price" data-max="100">
+          <span class="badge" data-badge=""></span>
           <h3>School 100</h3>
           <div class="amt">₹699<small> /month</small></div>
+          <ul><li><b>Up to 100 students</b></li><li>500 WhatsApp messages a month</li></ul>
           <p class="yr">or ₹6,990 /year (2 months free)</p>
-          <ul class="plan-feat">
-            <li>Up to 100 students</li>
-            <li>500 WhatsApp messages a month</li>
-          </ul>
-          <a class="btn btn-ghost" href="https://app.classkendra.com/login">Start free trial</a>
+          <a class="btn btn-soft" href="https://app.classkendra.com/login">Start free trial</a>
         </div>
-        <div class="price pop">
-          <span class="pop-badge">Most popular</span>
+        <div class="price" data-max="200">
+          <span class="badge" data-badge="Most popular">Most popular</span>
           <h3>School 200</h3>
           <div class="amt">₹999<small> /month</small></div>
+          <ul><li><b>Up to 200 students</b></li><li>1,000 WhatsApp messages a month</li></ul>
           <p class="yr">or ₹9,990 /year (2 months free)</p>
-          <ul class="plan-feat">
-            <li>Up to 200 students</li>
-            <li>1,000 WhatsApp messages a month</li>
-          </ul>
-          <a class="btn btn-primary" href="https://app.classkendra.com/login">Start free trial</a>
+          <a class="btn btn-soft" href="https://app.classkendra.com/login">Start free trial</a>
         </div>
-        <div class="price">
+        <div class="price" data-max="300">
+          <span class="badge" data-badge=""></span>
           <h3>School 300</h3>
           <div class="amt">₹1,299<small> /month</small></div>
+          <ul><li><b>Up to 300 students</b></li><li>1,500 WhatsApp messages a month</li></ul>
           <p class="yr">or ₹12,990 /year (2 months free)</p>
-          <ul class="plan-feat">
-            <li>Up to 300 students</li>
-            <li>1,500 WhatsApp messages a month</li>
-          </ul>
-          <a class="btn btn-ghost" href="https://app.classkendra.com/login">Start free trial</a>
+          <a class="btn btn-soft" href="https://app.classkendra.com/login">Start free trial</a>
         </div>
-        <div class="price">
+        <div class="price" data-max="500">
+          <span class="badge" data-badge=""></span>
           <h3>School 500</h3>
           <div class="amt">₹1,799<small> /month</small></div>
+          <ul><li><b>Up to 500 students</b></li><li>2,500 WhatsApp messages a month</li></ul>
           <p class="yr">or ₹17,990 /year (2 months free)</p>
-          <ul class="plan-feat">
-            <li>Up to 500 students</li>
-            <li>2,500 WhatsApp messages a month</li>
-          </ul>
-          <a class="btn btn-ghost" href="https://app.classkendra.com/login">Start free trial</a>
+          <a class="btn btn-soft" href="https://app.classkendra.com/login">Start free trial</a>
         </div>
-        <div class="price">
+        <div class="price" data-max="1000">
+          <span class="badge" data-badge=""></span>
           <h3>School 1000</h3>
           <div class="amt">₹2,999<small> /month</small></div>
+          <ul><li><b>Up to 1,000 students</b></li><li>5,000 WhatsApp messages a month</li></ul>
           <p class="yr">or ₹29,990 /year (2 months free)</p>
-          <ul class="plan-feat">
-            <li>Up to 1,000 students</li>
-            <li>5,000 WhatsApp messages a month</li>
-          </ul>
-          <a class="btn btn-ghost" href="https://app.classkendra.com/login">Start free trial</a>
+          <a class="btn btn-soft" href="https://app.classkendra.com/login">Start free trial</a>
         </div>
       </div>
+      <p class="note" id="too-many" hidden><strong>That's more than our largest coaching plan.</strong> <a href="https://wa.me/919161495113?text=Hi%2C%20I%20want%20to%20know%20about%20ClassKendra" target="_blank" rel="noopener">WhatsApp us</a> and we'll help.</p>
       <p class="note">Prices exclude taxes. More than 1,000 students? <a href="https://wa.me/919161495113?text=Hi%2C%20please%20share%20ClassKendra%20pricing%20for%20a%20large%20school" target="_blank" rel="noopener">WhatsApp us</a> for a quote.</p>
     </div>
   </section>
 
   <section id="faq">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">FAQ</span>
+    <div class="wrap faq">
+      <div class="side">
         <h2>Questions</h2>
+        <p>Can't find your answer? Ask us on WhatsApp.</p>
+        <a class="btn btn-main" href="https://wa.me/919161495113?text=Hi%2C%20I%20want%20to%20know%20about%20ClassKendra" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg> WhatsApp us</a>
       </div>
-      <div class="faq-list">
+      <div>
         <details><summary>Do I need a computer?</summary><p>No. ClassKendra works on any Android phone or iPhone in the browser, and you can install it like an app. It works on a computer too.</p></details>
         <details><summary>Is it available in Hindi?</summary><p>Yes. You can switch the app to Hindi, and send parent messages in Hindi or English.</p></details>
         <details><summary>Is my data safe?</summary><p>Your data is stored on secure cloud servers and sent over HTTPS. Teachers see only their own classes. We never sell your data. See our <a href="/privacy.html">Privacy Policy</a>.</p></details>
@@ -997,17 +487,12 @@
     </div>
   </section>
 
-  <section style="padding-top: 0">
+  <section class="end">
     <div class="wrap">
-      <div class="band">
-        <div>
-          <h2>Try ClassKendra free today</h2>
-          <p>No card needed. Set up in about 5 minutes.</p>
-        </div>
-        <div class="cta">
-          <a class="btn btn-primary" href="https://app.classkendra.com/login">Start free trial</a>
-          <a class="btn btn-wa" href="https://wa.me/919161495113?text=Hi%2C%20I%20want%20a%20ClassKendra%20demo" target="_blank" rel="noopener">Book a demo</a>
-        </div>
+      <div><h2>Try ClassKendra free today</h2><p>No card needed. Set up in about 5 minutes.</p></div>
+      <div class="cta">
+        <a class="btn btn-sun" href="https://app.classkendra.com/login">Start free trial</a>
+        <a class="btn btn-line" href="https://wa.me/919161495113?text=Hi%2C%20I%20want%20a%20ClassKendra%20demo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg> Book a demo</a>
       </div>
     </div>
   </section>
@@ -1016,7 +501,7 @@
 <footer>
   <div class="wrap foot">
     <div>
-      <strong style="color: var(--ink)">ClassKendra is a product of AMOLI TECHNOLOGIES</strong><br>
+      <strong>ClassKendra is a product of AMOLI TECHNOLOGIES</strong><br>
       01, Amit Tiwari, Kataiya Bhadi, Dharauli, Block Khandasa, Ayodhya, Uttar Pradesh – 224121<br>
       <a href="tel:+919161495113">+91 91614 95113</a> · <a href="mailto:info@classkendra.com">info@classkendra.com</a><br>
       © 2026 AMOLI TECHNOLOGIES
@@ -1030,18 +515,60 @@
   </div>
 </footer>
 
-
 <script>
-  // Pricing tabs: Coaching / Schools
-  document.querySelectorAll('.plan-tabs [role="tab"]').forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      document.querySelectorAll('.plan-tabs [role="tab"]').forEach(function (t) {
-        var on = t === tab;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+{
+  // Attendance example: tap a name to see what the parent gets
+  const kids = [...document.querySelectorAll('[data-kid]')];
+  const day = new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'long' });
+  let last = 'Rohan';
+  const showTold = () => {
+    const absent = kids.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.kid);
+    if (!absent.includes(last)) last = absent[absent.length - 1];
+    const n = absent.length;
+    document.getElementById('told-title').textContent = n === 0 ? 'Everyone is present' : n === 1 ? '1 parent gets this on WhatsApp' : n + ' parents get this on WhatsApp';
+    document.getElementById('told-msg').textContent = n === 0 ? 'No messages to send today.' : `Namaste! ${last} was absent at Sunrise Public School today (${day}).`;
+  };
+  kids.forEach((b) => b.addEventListener('click', () => {
+    const absent = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(absent));
+    b.querySelector('small').textContent = absent ? 'Absent' : 'Present';
+    if (absent) last = b.dataset.kid;
+    showTold();
+  }));
+  showTold();
+
+  // Pricing: Coaching / Schools, and the plan that fits the number of students
+  const tabs = [...document.querySelectorAll('.plan-tabs [role="tab"]')];
+  const count = document.getElementById('count');
+  const fit = () => {
+    const n = Number(count.value);
+    const text = (n === 1000 ? '1,000' : n) + ' students';
+    document.getElementById('count-out').textContent = text;
+    count.setAttribute('aria-valuetext', text);
+    let fits = true;
+    document.querySelectorAll('.plans').forEach((group) => {
+      const cards = [...group.querySelectorAll('.price')];
+      const best = cards.find((c) => n <= Number(c.dataset.max));
+      cards.forEach((c) => {
+        const badge = c.querySelector('.badge');
+        c.classList.toggle('fit', c === best);
+        badge.textContent = c === best ? 'Fits ' + text : badge.dataset.badge;
       });
+      if (!group.hidden && !best) fits = false;
     });
-  });
+    document.getElementById('too-many').hidden = fits;
+  };
+  tabs.forEach((tab) => tab.addEventListener('click', () => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    fit();
+  }));
+  count.addEventListener('input', fit);
+  fit();
+}
 </script>
 </body>
 </html>
