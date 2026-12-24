@@ -95,9 +95,7 @@
     .slide.photo .art { width: 100%; height: 100%; object-fit: cover; }
     .slide.photo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(10, 14, 34, .86) 20%, rgba(10, 14, 34, .1) 75%); } .slide.photo .slide-copy { z-index: 2; }
     .strip { background: var(--deep); color: #d9d7ff; font-size: 13px; }
-    .strip .wrap { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; min-height: 60px; }
-    .ctrl { display: flex; align-items: center; } .ctrl button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #fff; cursor: pointer; } .ctrl button:hover { background: #3d35a8; } .ctrl svg { width: 22px; height: 22px; }
-    .ctrl .dot { width: 30px; } .ctrl .dot::before { content: ''; width: 10px; height: 10px; border-radius: 9px; background: #8d87e6; transition: width .2s; } .ctrl .dot[aria-current="true"]::before { width: 24px; background: var(--sun); }
+    .strip .wrap { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; min-height: 44px; }
 
     .stage { position: relative; align-self: end; display: flex; justify-content: center; padding-top: 12px; }
     .phone { width: min(100%, 348px); border: 10px solid #0e1325; border-bottom: 0; border-radius: 46px 46px 0 0; background: #f1f2f9; color: #0e1325; overflow: hidden; font-size: 13px; line-height: 1.35; }
@@ -230,7 +228,7 @@
       .hero .lead { margin: 14px 0 20px; font-size: 16px; } .hero .trust { gap: 2px 18px; margin-top: 16px; font-size: 14px; }
       .hero .phone { height: 268px; } .hero .float { display: none; }
       .big { font-size: 34px; } .slide-copy .lead { margin: 12px 0 18px; font-size: 16px; }
-      .strip .wrap { flex-direction: column-reverse; padding-block: 8px 14px; gap: 2px; text-align: center; }
+      .strip .wrap { justify-content: center; padding-block: 10px; text-align: center; }
       .cell { grid-column: span 12; border-radius: 22px; }
       .kids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .phone { width: 300px; } .float { bottom: 22px; width: 206px; font-size: 13.5px; }
@@ -315,14 +313,6 @@
   <div class="strip">
     <div class="wrap">
       <span>The school, names and amounts on this page are examples.</span>
-      <div class="ctrl">
-        <button type="button" id="prev" aria-label="Previous slide" aria-controls="slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-        <button type="button" class="dot" aria-label="Slide 1" aria-current="true"></button>
-        <button type="button" class="dot" aria-label="Slide 2"></button>
-        <button type="button" class="dot" aria-label="Slide 3"></button>
-        <button type="button" id="next" aria-label="Next slide" aria-controls="slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-        <button type="button" id="play" aria-label="Stop the slides"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="play-icon" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
-      </div>
     </div>
   </div>
   </section>
@@ -578,36 +568,24 @@
 
 <script>
 {
-  // Sliding banner: moves by itself every 7 seconds until someone uses it. Swipe, arrows and dots work too.
+  // Sliding banner: changes by itself every 5 seconds. It waits while someone is touching it or is on a button. Swiping works too.
   const track = document.getElementById('slides');
-  const dots = [...document.querySelectorAll('.dot')];
-  const play = document.getElementById('play');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  let auto = !calm.matches, hold = false, moving = false;
-  const at = () => Math.round(track.scrollLeft / track.clientWidth);
-  const go = (i) => {
-    moving = true;
-    setTimeout(() => (moving = false), 900);
-    track.scrollTo({ left: ((i + dots.length) % dots.length) * track.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
-  };
-  const setAuto = (on) => {
-    auto = on;
-    play.setAttribute('aria-label', on ? 'Stop the slides' : 'Play the slides');
-    document.getElementById('play-icon').setAttribute('d', on ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5v14l11-7z');
-  };
-  track.addEventListener('scroll', () => dots.forEach((d, i) => (i === at() ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'))), { passive: true });
-  track.addEventListener('touchstart', () => setAuto(false), { passive: true });
-  track.addEventListener('wheel', (e) => Math.abs(e.deltaX) > 4 && setAuto(false), { passive: true });
-  ['mouseenter', 'focusin'].forEach((n) => track.addEventListener(n, () => (hold = true)));
-  ['mouseleave', 'focusout'].forEach((n) => track.addEventListener(n, () => (hold = false)));
-  document.getElementById('prev').addEventListener('click', () => { setAuto(false); go(at() - 1); });
-  document.getElementById('next').addEventListener('click', () => { setAuto(false); go(at() + 1); });
-  dots.forEach((d, i) => d.addEventListener('click', () => { setAuto(false); go(i); }));
-  play.addEventListener('click', () => setAuto(!auto));
-  setAuto(auto);
+  const slideCount = track.children.length;
+  let next = 0, touching = false;
+  const wait = () => (next = Date.now() + 5000);
+  const busy = () => touching || document.hidden || track.querySelector('.cta:hover, a:focus-visible') || track.getBoundingClientRect().bottom < 80;
+  track.addEventListener('scroll', wait, { passive: true });
+  track.addEventListener('touchstart', () => (touching = true), { passive: true });
+  ['touchend', 'touchcancel'].forEach((n) => track.addEventListener(n, () => { touching = false; wait(); }, { passive: true }));
+  wait();
   setInterval(() => {
-    if (auto && !hold && !moving && !document.hidden && track.getBoundingClientRect().bottom > 80) go(at() + 1);
-  }, 7000);
+    if (busy()) wait();
+    if (Date.now() < next) return;
+    const i = (Math.round(track.scrollLeft / track.clientWidth) + 1) % slideCount;
+    track.scrollTo({ left: i * track.clientWidth, behavior: calm.matches ? 'instant' : 'smooth' });
+    wait();
+  }, 250);
   let width = track.clientWidth;
   addEventListener('resize', () => { const i = Math.round(track.scrollLeft / width); width = track.clientWidth; track.scrollTo({ left: i * width, behavior: 'instant' }); });
 
