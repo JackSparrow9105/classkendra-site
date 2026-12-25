@@ -51,8 +51,8 @@
     a { color: var(--accent-dark); text-underline-offset: 3px; }
     :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 8px; }
     .wrap { padding: 0 max(20px, 3vw); }
-    section { padding: clamp(48px, 7vw, 96px) 0; } .banner { overflow: hidden; }
-    .head { max-width: 720px; margin-bottom: clamp(24px, 4vw, 44px); }
+    section { padding: clamp(32px, 3.4vw, 56px) 0; } .banner { overflow: hidden; }
+    .head { max-width: 720px; margin-bottom: clamp(18px, 2vw, 30px); }
     .head p { margin-top: 14px; font-size: 18px; color: var(--ink-2); }
 
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 14px; font: inherit; font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .15s, background-color .15s; }
@@ -307,6 +307,8 @@
       .pair li { font-size: 18px; }
       .steps h3 { font-size: 24px; }
     }
+    /* Same background as the section above it, so one gap is enough */
+    .parents { padding-top: 0; }
     /* Scroll effects: blocks rise into view, chat messages arrive one by one. Off when the device asks for less motion. */
     .rise { opacity: 0; } .rise.in { animation: rise .65s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
     .say .m, .say .m-btn, .say .m-list { opacity: 0; } .say.in .m, .say.in .m-btn, .say.in .m-list { animation: say .4s ease-out both; animation-delay: var(--d, 0s); }
