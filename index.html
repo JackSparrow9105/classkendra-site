@@ -156,17 +156,30 @@
     /* Coaching / schools */
     .who { background: var(--surface); }
     .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .pair > div { padding: clamp(24px, 3.4vw, 44px); border-radius: 26px; }
-    .pair h3 { font-size: clamp(24px, 2.6vw, 32px); }
-    .pair .co { background: var(--sand); color: var(--sand-ink); } .pair .sc { background: var(--accent-soft); color: var(--accent-dark); }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 14px; }
-    .chips span { padding: 9px 14px; border-radius: 12px; background: var(--surface); color: var(--ink); font-weight: 700; font-size: 14px; }
-    .pair li { display: flex; gap: 12px; padding: 7px 0; font-size: 17px; font-weight: 600; } .pair li svg { width: 19px; height: 19px; flex: none; margin-top: 4px; }
+    .pair > div { position: relative; display: flex; flex-direction: column; padding: clamp(24px, 2.8vw, 48px) clamp(22px, 2.8vw, 48px) 0; border-radius: 28px; overflow: hidden; }
+    .pair h3 { font-size: clamp(26px, 2.4vw, 40px); letter-spacing: -.03em; }
+    .pair .co { background: #ffc845; color: #3b2a00; } .pair .sc { background: #cfe8fb; color: #10243c; }
+    .pair ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; margin: 20px 0 32px; }
+    .pair li { display: flex; gap: 11px; font-size: 16.5px; font-weight: 600; line-height: 1.4; } .pair li svg { width: 18px; height: 18px; flex: none; margin-top: 3px; }
+    .day { margin-top: auto; padding: 20px 24px 10px; border-radius: 22px 22px 0 0; background: #fff; color: #0e1325; } .day > b { display: block; padding-bottom: 12px; font-size: 17px; }
+    .day div { display: flex; align-items: center; gap: 18px; padding: 15px 0; border-top: 1px solid #e6e8f0; } .day time { flex: none; width: 92px; font-size: 24px; font-weight: 800; letter-spacing: -.03em; } .day time small { font-size: 13px; letter-spacing: 0; }
+    .day div span { flex: 1; font-size: 14px; line-height: 1.4; color: #5b6175; } .day strong { display: block; font-size: 17px; color: #0e1325; }
+    .day em { padding: 8px 14px; border-radius: 11px; background: #eceef6; color: #3f4458; font-size: 14px; font-style: normal; font-weight: 700; white-space: nowrap; } .day .ok { background: #d3f0e0; color: #08402a; } .day .now { background: #4f46e5; color: #fff; }
+    .hint { margin: 0 0 18px; font-size: 15px; color: #33506d; }
+    .school { display: block; width: 100%; max-width: 760px; margin: auto auto 0; overflow: visible; font-family: var(--font); }
 
-    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); counter-reset: s; border-top: 3px solid var(--ink); }
-    .steps li { counter-increment: s; padding: 24px 28px 0 0; } .steps li + li { padding-left: 28px; border-left: 1px solid var(--line); }
-    .steps li::before { content: counter(s); display: block; margin-bottom: 14px; font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -.05em; color: var(--accent-dark); }
-    .steps p { margin-top: 8px; color: var(--ink-2); }
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+    .steps li { counter-increment: s; display: flex; flex-direction: column; border-radius: 28px; background: var(--surface); overflow: hidden; }
+    .scr { display: grid; align-content: center; justify-items: center; gap: 14px; height: 268px; padding: 20px; color: #0e1325; overflow: hidden; }
+    .s1 { background: #4f46e5; } .s2 { background: #0b7a4b; grid-template-columns: auto auto; justify-content: center; align-items: center; } .s3 { background: #ffc845; }
+    .txt { position: relative; flex: 1; padding: 26px 28px 30px 92px; } .txt::before { content: counter(s); position: absolute; left: 28px; top: 16px; font-size: 60px; font-weight: 800; line-height: 1; letter-spacing: -.05em; color: var(--accent-dark); }
+    .steps h3 { font-size: 22px; } .steps p { margin-top: 6px; color: var(--ink-2); }
+    .tel { display: flex; gap: 14px; width: min(100%, 318px); padding: 14px 18px; border-radius: 15px; background: #fff; font-size: 21px; font-weight: 700; } .tel span { padding-right: 14px; border-right: 1px solid #d6d9e4; color: #5b6175; }
+    .code { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; width: min(100%, 318px); } .code i { display: grid; place-items: center; height: 56px; border-radius: 13px; background: #2e2787; color: #fff; font-size: 24px; font-style: normal; font-weight: 800; } .code i:last-child { background: #ffc845; color: #3b2a00; }
+    .reg { display: grid; width: 178px; padding: 12px 14px 10px 26px; border-radius: 4px; background: linear-gradient(90deg, transparent 17px, #f0a59b 17px 18.5px, transparent 18.5px), #fffdf3; font-size: 15px; transform: rotate(-4deg); } .reg b { font-size: 14px; } .reg span { padding: 5px 0 4px; border-bottom: 1px solid #b9cfe6; white-space: nowrap; }
+    .added { display: flex; align-items: center; gap: 11px; margin-left: -34px; padding: 14px 18px; border-radius: 16px; background: #fff; font-size: 14px; line-height: 1.35; color: #5b6175; z-index: 1; } .added strong { display: block; font-size: 16px; color: #0e1325; } .added svg { flex: none; width: 34px; height: 34px; padding: 8px; border-radius: 50%; background: #0b7a4b; color: #fff; }
+    .set { width: min(100%, 340px); padding: 6px 20px; border-radius: 18px; background: #fff; } .set div { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 58px; font-size: 15.5px; color: #3f4458; } .set div + div { border-top: 1px solid #e6e8f0; } .set b { font-size: 17px; color: #0e1325; white-space: nowrap; }
+    .set i { position: relative; width: 50px; height: 30px; border-radius: 99px; background: #0b8a62; } .set i::after { content: ''; position: absolute; right: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; }
 
     /* Pricing */
     .price-field { background: var(--surface); }
@@ -217,7 +230,6 @@
       .hero { grid-template-columns: minmax(0, 1fr); } .hero-copy { padding-bottom: 12px; }
       .float { left: max(0px, calc(50% - 212px)); }
       .pair, .faq, .steps { grid-template-columns: minmax(0, 1fr); }
-      .steps li, .steps li + li { display: grid; grid-template-columns: 56px minmax(0, 1fr); padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--line); } .steps li::before { grid-row: span 2; font-size: 48px; }
     }
     @media (max-width: 760px) { .nav a.hide { display: none; } .nav { gap: 16px; height: 64px; } }
     @media (max-width: 600px) {
@@ -229,6 +241,10 @@
       .big { font-size: 34px; } .slide-copy .lead { margin: 12px 0 18px; font-size: 16px; }
       .strip .wrap { flex-direction: column; justify-content: center; gap: 0; padding-block: 6px 12px; text-align: center; }
       .cell { grid-column: span 12; border-radius: 22px; }
+      .pair ul { grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 16px 0 24px; } .pair .sc { padding-inline: 16px; } .pair .sc > :not(svg) { margin-inline: 6px; }
+      .day { margin-inline: -8px; padding: 16px 16px 6px; } .day div { gap: 10px; padding: 12px 0; } .day time { width: 72px; font-size: 19px; } .day strong { font-size: 15.5px; } .day em { padding: 7px 10px; font-size: 13px; }
+      .scr { height: 216px; padding: 16px; } .txt { padding: 20px 20px 24px 72px; } .txt::before { left: 22px; top: 12px; font-size: 48px; } .steps h3 { font-size: 20px; }
+      .reg { width: 158px; font-size: 14px; } .added { margin-left: -44px; padding: 12px 13px; } .added strong { font-size: 14.5px; }
       .kids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .phone { width: 300px; } .float { bottom: 22px; width: 206px; font-size: 13.5px; }
       /* Plans become short rows, so all five fit without a long scroll */
@@ -238,6 +254,8 @@
       .price .amt { font-size: 24px; text-align: right; } .price ul { grid-column: 1; margin: 0; font-size: 14px; } .price li { padding: 1px 0; } .price li b { font-size: 15px; } .price .yr { grid-column: 2; grid-row: auto; max-width: 118px; text-align: right; }
       .price .btn { grid-column: 1 / -1; margin-top: 10px; } .price:not(.fit) .btn { display: none; }
     }
+    @media (min-width: 601px) and (max-width: 860px) { .steps li { flex-direction: row; align-items: center; } .scr { flex: none; width: 46%; height: 220px; } .txt { padding-block: 16px; } .txt::before { top: 6px; } }
+    @media (max-width: 360px) { .day div { flex-wrap: wrap; } .day div span { flex: 1 0 60%; } .day em { margin-left: 82px; } }
     @media (max-width: 350px) { .brand { font-size: 15px; } .brand .logo { width: 24px; } .nav { gap: 9px; } .nav .btn.sm { padding: 0 11px; font-size: 14px; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
       /* Photo banner: the photo sits right of the text, and a dimmed copy of it fills the left side */
@@ -287,6 +305,7 @@
       .green .bubble { padding: 24px 26px; font-size: 20px; } .green .track { margin-top: 18px; font-size: 16px; }
       .price { padding: 26px 26px 24px; font-size: 16px; } .price .amt { font-size: 38px; }
       .pair li { font-size: 18px; }
+      .steps h3 { font-size: 24px; }
     }
     /* Scroll effects: blocks rise into view, chat messages arrive one by one. Off when the device asks for less motion. */
     .rise { opacity: 0; } .rise.in { animation: rise .65s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
@@ -455,23 +474,39 @@
       <div class="pair">
         <div class="co">
           <h3>Coaching and tuition centres</h3>
-          <div class="chips" aria-hidden="true"><span>Class 10 Maths, 4:00 PM</span><span>JEE Batch A, 7:00 AM</span></div>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Batches with days and timings</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>One monthly fee per batch, or your own fee heads</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Sibling and scholarship discounts</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free for up to 25 students</span></li>
           </ul>
+          <div class="day" aria-hidden="true">
+            <b>Batches today</b>
+            <div><time>7:00 <small>AM</small></time><span><strong>JEE Batch A</strong>24 of 26 present</span><em class="ok">Marked</em></div>
+            <div><time>4:00 <small>PM</small></time><span><strong>Class 10 Maths</strong>18 students</span><em class="now">Mark now</em></div>
+            <div><time>5:30 <small>PM</small></time><span><strong>NEET Evening</strong>31 students</span><em>Later today</em></div>
+          </div>
         </div>
         <div class="sc">
           <h3>Schools</h3>
-          <div class="chips" aria-hidden="true"><span>5 · A</span><span>5 · B</span><span>8 · A</span><span>10 · A</span></div>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Classes with sections (Class 8 · A)</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tuition, transport, annual and exam fees</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Promote every class to the next one in one go</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Staff attendance and leave</span></li>
           </ul>
+          <p class="hint">Your school on the home screen: a window lights up when that class is marked.</p>
+          <svg class="school" viewBox="0 0 760 300" aria-hidden="true">
+            <circle cx="650" cy="44" r="24" fill="#ffc845"/><g fill="#fff"><rect x="96" y="42" width="100" height="23" rx="11.5"/><rect x="120" y="26" width="52" height="32" rx="16"/></g>
+            <g fill="#7dbb8b"><circle cx="60" cy="236" r="44"/><circle cx="22" cy="246" r="34"/><circle cx="706" cy="234" r="46"/><circle cx="746" cy="244" r="36"/></g>
+            <rect x="-900" y="262" width="2560" height="40" fill="#4f9b67"/><path d="M56 222h8v42h-8zM702 222h8v42h-8z" fill="#7a4a2a"/>
+            <rect x="100" y="104" width="560" height="160" fill="#ffdc9a"/><path d="M90 92h580v16H90zM100 180h560v8H100zM100 250h560v14H100z" fill="#b5472b"/>
+            <path d="M379 14v34" stroke="#5b6175" stroke-width="4"/><path d="M381 14l38 10-38 11z" fill="#ffc845"/>
+            <rect x="318" y="76" width="124" height="188" fill="#ffe9bd"/><path d="M306 78l74-36 74 36z" fill="#b5472b"/>
+            <circle cx="380" cy="112" r="24" fill="#fff" stroke="#b5472b" stroke-width="5"/><path d="M380 112l-8.700-5M380 112v-16" stroke="#0e1325" stroke-width="4" stroke-linecap="round"/>
+            <path d="M352 264v-62a28 28 0 0 1 56 0v62z" fill="#5a2f22"/><path d="M380 176v88" stroke="#ffe9bd" stroke-width="3"/>
+            <g font-size="17" font-weight="800" text-anchor="middle"><rect x="112" y="122" width="58" height="44" rx="5" fill="#fff7d1"/><text x="141" y="150" fill="#6b4300">1A</text><rect x="180" y="122" width="58" height="44" rx="5" fill="#fff7d1"/><text x="209" y="150" fill="#6b4300">2A</text><rect x="248" y="122" width="58" height="44" rx="5" fill="#fff7d1"/><text x="277" y="150" fill="#6b4300">3A</text><rect x="454" y="122" width="58" height="44" rx="5" fill="#fff7d1"/><text x="483" y="150" fill="#6b4300">4A</text><rect x="522" y="122" width="58" height="44" rx="5" fill="#fff7d1"/><text x="551" y="150" fill="#6b4300">5A</text><rect x="590" y="122" width="58" height="44" rx="5" fill="#fff7d1"/><text x="619" y="150" fill="#6b4300">6A</text><rect x="112" y="198" width="58" height="44" rx="5" fill="#fff7d1"/><text x="141" y="226" fill="#6b4300">7A</text><rect x="180" y="198" width="58" height="44" rx="5" fill="#fff7d1"/><text x="209" y="226" fill="#6b4300">8A</text><rect x="248" y="198" width="58" height="44" rx="5" fill="#54607f"/><text x="277" y="226" fill="#fff">9A</text><rect x="454" y="198" width="58" height="44" rx="5" fill="#54607f"/><text x="483" y="226" fill="#fff">10A</text><rect x="522" y="198" width="58" height="44" rx="5" fill="#fff7d1"/><text x="551" y="226" fill="#6b4300">11A</text><rect x="590" y="198" width="58" height="44" rx="5" fill="#fff7d1"/><text x="619" y="226" fill="#6b4300">12A</text></g>
+          </svg>
         </div>
       </div>
     </div>
@@ -480,10 +515,19 @@
   <section>
     <div class="wrap">
       <div class="head"><h2>Start today, in three steps</h2></div>
-      <ol class="steps" style="list-style:none;margin:0;padding:0">
-        <li><h3>Sign in with your mobile</h3><p>No password. Enter your number and the 6-digit code.</p></li>
-        <li><h3>Add classes and students</h3><p>Add them one by one, upload a list, or send us a photo of your register on WhatsApp.</p></li>
-        <li><h3>Set fees and go</h3><p>Choose your fee heads and due day. Reminders and receipts go out on their own.</p></li>
+      <ol class="steps">
+        <li>
+          <div class="scr s1" aria-hidden="true"><div class="tel"><span>+91</span>98765 43210</div><div class="code"><i>4</i><i>8</i><i>2</i><i>9</i><i>1</i><i>6</i></div></div>
+          <div class="txt"><h3>Sign in with your mobile</h3><p>No password. Enter your number and the 6-digit code.</p></div>
+        </li>
+        <li>
+          <div class="scr s2" aria-hidden="true"><div class="reg"><b>Class 5 A</b><span>1. Aarav Gupta</span><span>2. Diya Sharma</span><span>3. Kabir Joshi</span><span>4. Meera Nair</span></div><div class="added"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>32 students added</strong>Class 5 · A</span></div></div>
+          <div class="txt"><h3>Add classes and students</h3><p>Add them one by one, upload a list, or send us a photo of your register on WhatsApp.</p></div>
+        </li>
+        <li>
+          <div class="scr s3" aria-hidden="true"><div class="set"><div><span>Tuition fee</span><b>₹2,500 a month</b></div><div><span>Due day</span><b>10th</b></div><div><span>WhatsApp reminders</span><i></i></div></div></div>
+          <div class="txt"><h3>Set fees and go</h3><p>Choose your fee heads and due day. Reminders and receipts go out on their own.</p></div>
+        </li>
       </ol>
     </div>
   </section>
