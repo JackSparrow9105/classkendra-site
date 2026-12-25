@@ -170,15 +170,13 @@
 
     /* Pricing */
     .price-field { background: var(--surface); }
-    .pick { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px 40px; align-items: center; margin-bottom: 24px; padding: clamp(20px, 2.6vw, 30px); border-radius: 26px; background: var(--bg); }
-    .plan-tabs { display: flex; gap: 4px; padding: 5px; border-radius: 16px; background: var(--surface); }
-    .plan-tabs button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: transparent; color: var(--ink-2); font: inherit; font-weight: 700; cursor: pointer; }
-    .plan-tabs button[aria-selected="true"] { background: var(--accent); color: #fff; }
+    .pick { margin-bottom: clamp(28px, 3vw, 40px); padding: clamp(20px, 2.6vw, 30px); border-radius: 26px; background: var(--bg); }
+    .plans-title { margin-bottom: 16px; font-size: clamp(22px, 2vw, 28px); } .plans ~ .plans-title { margin-top: clamp(36px, 4vw, 56px); }
     .pick label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-weight: 700; } .pick output { font-size: 20px; letter-spacing: -.02em; }
     .pick input { width: 100%; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
-    .plans { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; } .plans[hidden] { display: none; }
+    .plans { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
     .price { display: flex; flex-direction: column; gap: 4px; padding: 22px 20px 20px; border-radius: 22px; background: var(--bg); font-size: 15px; }
-    .price h3 { font-size: 18px; } .price .badge { height: 26px; font-size: 13px; font-weight: 700; color: var(--accent-dark); }
+    .price h4 { margin: 0; font-size: 18px; letter-spacing: -.02em; line-height: 1.25; } .price .badge { height: 26px; font-size: 13px; font-weight: 700; color: var(--accent-dark); }
     .price .amt { font-size: 32px; font-weight: 800; letter-spacing: -.04em; line-height: 1.25; } .price .amt small { font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
     .price .yr { font-size: 13.5px; color: var(--muted); line-height: 1.4; }
     .price ul { flex: 1; margin: 12px 0 18px; } .price li { padding: 4px 0; line-height: 1.4; } .price li b { font-size: 17px; }
@@ -218,9 +216,8 @@
     @media (max-width: 860px) {
       .hero { grid-template-columns: minmax(0, 1fr); } .hero-copy { padding-bottom: 12px; }
       .float { left: max(0px, calc(50% - 212px)); }
-      .pair, .faq, .steps, .pick { grid-template-columns: minmax(0, 1fr); }
+      .pair, .faq, .steps { grid-template-columns: minmax(0, 1fr); }
       .steps li, .steps li + li { display: grid; grid-template-columns: 56px minmax(0, 1fr); padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--line); } .steps li::before { grid-row: span 2; font-size: 48px; }
-      .plan-tabs button { flex: 1; padding: 0 10px; }
     }
     @media (max-width: 760px) { .nav a.hide { display: none; } .nav { gap: 16px; height: 64px; } }
     @media (max-width: 600px) {
@@ -498,19 +495,16 @@
         <p>Every plan has fees, attendance, receipts, reports and online payments. Pick your size.</p>
       </div>
       <div class="pick">
-        <div class="plan-tabs" role="tablist" aria-label="Institution type">
-          <button type="button" role="tab" id="tab-coaching" aria-controls="plans-coaching" aria-selected="true">Coaching &amp; tuition</button>
-          <button type="button" role="tab" id="tab-school" aria-controls="plans-school" aria-selected="false">Schools</button>
-        </div>
         <div>
           <label for="count">How many students do you have? <output id="count-out" for="count">180 students</output></label>
           <input id="count" type="range" min="10" max="1000" step="10" value="180">
         </div>
       </div>
-      <div class="plans" id="plans-coaching" role="tabpanel" aria-labelledby="tab-coaching">
+      <h3 class="plans-title" id="title-coaching">Coaching &amp; tuition centres</h3>
+      <div class="plans" id="plans-coaching" role="group" aria-labelledby="title-coaching">
         <div class="price" data-max="25">
           <span class="badge" data-badge=""></span>
-          <h3>Free</h3>
+          <h4>Free</h4>
           <div class="amt">₹0<small> forever</small></div>
           <ul><li><b>Up to 25 students</b></li><li>100 WhatsApp messages a month</li></ul>
           <p class="yr">No card needed</p>
@@ -518,7 +512,7 @@
         </div>
         <div class="price" data-max="50">
           <span class="badge" data-badge=""></span>
-          <h3>Tuition Lite</h3>
+          <h4>Tuition Lite</h4>
           <div class="amt">₹199<small> /month</small></div>
           <ul><li><b>Up to 50 students</b></li><li>400 WhatsApp messages a month</li></ul>
           <p class="yr">or ₹1,990 /year (2 months free)</p>
@@ -526,7 +520,7 @@
         </div>
         <div class="price" data-max="100">
           <span class="badge" data-badge=""></span>
-          <h3>Starter</h3>
+          <h4>Starter</h4>
           <div class="amt">₹399<small> /month</small></div>
           <ul><li><b>Up to 100 students</b></li><li>800 WhatsApp messages a month</li></ul>
           <p class="yr">or ₹3,990 /year (2 months free)</p>
@@ -534,7 +528,7 @@
         </div>
         <div class="price" data-max="300">
           <span class="badge" data-badge="Most popular">Most popular</span>
-          <h3>Growth</h3>
+          <h4>Growth</h4>
           <div class="amt">₹999<small> /month</small></div>
           <ul><li><b>Up to 300 students</b></li><li>2,000 WhatsApp messages a month</li></ul>
           <p class="yr">or ₹9,990 /year (2 months free)</p>
@@ -542,17 +536,19 @@
         </div>
         <div class="price" data-max="600">
           <span class="badge" data-badge=""></span>
-          <h3>Pro</h3>
+          <h4>Pro</h4>
           <div class="amt">₹1,499<small> /month</small></div>
           <ul><li><b>Up to 600 students</b></li><li>3,000 WhatsApp messages a month</li></ul>
           <p class="yr">or ₹14,990 /year (2 months free)</p>
           <a class="btn btn-soft" href="https://app.classkendra.com/login">Start free trial</a>
         </div>
       </div>
-      <div class="plans" id="plans-school" role="tabpanel" aria-labelledby="tab-school" hidden>
+      <p class="note" id="too-many" hidden><strong>That's more than our largest coaching plan.</strong> <a href="https://wa.me/919161495113?text=Hi%2C%20I%20want%20to%20know%20about%20ClassKendra" target="_blank" rel="noopener">WhatsApp us</a> and we'll help.</p>
+      <h3 class="plans-title" id="title-school">Schools</h3>
+      <div class="plans" id="plans-school" role="group" aria-labelledby="title-school">
         <div class="price" data-max="100">
           <span class="badge" data-badge=""></span>
-          <h3>School 100</h3>
+          <h4>School 100</h4>
           <div class="amt">₹699<small> /month</small></div>
           <ul><li><b>Up to 100 students</b></li><li>500 WhatsApp messages a month</li></ul>
           <p class="yr">or ₹6,990 /year (2 months free)</p>
@@ -560,7 +556,7 @@
         </div>
         <div class="price" data-max="200">
           <span class="badge" data-badge="Most popular">Most popular</span>
-          <h3>School 200</h3>
+          <h4>School 200</h4>
           <div class="amt">₹999<small> /month</small></div>
           <ul><li><b>Up to 200 students</b></li><li>1,000 WhatsApp messages a month</li></ul>
           <p class="yr">or ₹9,990 /year (2 months free)</p>
@@ -568,7 +564,7 @@
         </div>
         <div class="price" data-max="300">
           <span class="badge" data-badge=""></span>
-          <h3>School 300</h3>
+          <h4>School 300</h4>
           <div class="amt">₹1,299<small> /month</small></div>
           <ul><li><b>Up to 300 students</b></li><li>1,500 WhatsApp messages a month</li></ul>
           <p class="yr">or ₹12,990 /year (2 months free)</p>
@@ -576,7 +572,7 @@
         </div>
         <div class="price" data-max="500">
           <span class="badge" data-badge=""></span>
-          <h3>School 500</h3>
+          <h4>School 500</h4>
           <div class="amt">₹1,799<small> /month</small></div>
           <ul><li><b>Up to 500 students</b></li><li>2,500 WhatsApp messages a month</li></ul>
           <p class="yr">or ₹17,990 /year (2 months free)</p>
@@ -584,14 +580,13 @@
         </div>
         <div class="price" data-max="1000">
           <span class="badge" data-badge=""></span>
-          <h3>School 1000</h3>
+          <h4>School 1000</h4>
           <div class="amt">₹2,999<small> /month</small></div>
           <ul><li><b>Up to 1,000 students</b></li><li>5,000 WhatsApp messages a month</li></ul>
           <p class="yr">or ₹29,990 /year (2 months free)</p>
           <a class="btn btn-soft" href="https://app.classkendra.com/login">Start free trial</a>
         </div>
       </div>
-      <p class="note" id="too-many" hidden><strong>That's more than our largest coaching plan.</strong> <a href="https://wa.me/919161495113?text=Hi%2C%20I%20want%20to%20know%20about%20ClassKendra" target="_blank" rel="noopener">WhatsApp us</a> and we'll help.</p>
       <p class="note">Prices exclude taxes. More than 1,000 students? <a href="https://wa.me/919161495113?text=Hi%2C%20please%20share%20ClassKendra%20pricing%20for%20a%20large%20school" target="_blank" rel="noopener">WhatsApp us</a> for a quote.</p>
     </div>
   </section>
@@ -674,7 +669,7 @@
     const below = (el) => el.getBoundingClientRect().top > innerHeight * 0.9;
     const add = (el, name, delay) => { if (!below(el)) return; el.style.setProperty('--d', delay + 's'); el.classList.add(name); seen.observe(el); if (name === 'rise') el.addEventListener('animationend', (e) => e.target === el && el.classList.remove('rise', 'in')); };
     document.querySelectorAll('main section:not(.banner)').forEach((sec) => {
-      sec.querySelectorAll('.head, .cell, .pair > div, .steps > li, .pick, .plans:not([hidden]) > .price, .faq .side, .faq details, .end .wrap > div' + (innerWidth > 900 ? ', .wps > li' : '')).forEach((el) => {
+      sec.querySelectorAll('.head, .cell, .pair > div, .steps > li, .pick, .plans > .price, .plans-title, .faq .side, .faq details, .end .wrap > div' + (innerWidth > 900 ? ', .wps > li' : '')).forEach((el) => {
         const i = [...el.parentElement.children].indexOf(el);
         add(el, 'rise', innerWidth > 900 ? (i % 3) * 0.1 : 0);
       });
@@ -707,8 +702,7 @@
   }));
   showTold();
 
-  // Pricing: Coaching / Schools, and the plan that fits the number of students
-  const tabs = [...document.querySelectorAll('.plan-tabs [role="tab"]')];
+  // Pricing: marks the plan that fits the number of students, for coaching and for schools
   const count = document.getElementById('count');
   const fit = () => {
     const n = Number(count.value);
@@ -724,18 +718,10 @@
         c.classList.toggle('fit', c === best);
         badge.textContent = c === best ? 'Fits ' + text : badge.dataset.badge;
       });
-      if (!group.hidden && !best) fits = false;
+      if (!best) fits = false;
     });
     document.getElementById('too-many').hidden = fits;
   };
-  tabs.forEach((tab) => tab.addEventListener('click', () => {
-    tabs.forEach((t) => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-    });
-    fit();
-  }));
   count.addEventListener('input', fit);
   fit();
 }
