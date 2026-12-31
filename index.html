@@ -183,6 +183,10 @@
 
     /* Pricing */
     .price-field { background: var(--surface); }
+    .demo .wrap { display: grid; gap: clamp(18px, 3vw, 48px); align-items: center; }
+    .demo .head { margin: 0; }
+    .demo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; background: #0e1325; box-shadow: 0 18px 50px rgb(14 19 37 / .18); }
+    @media (min-width: 900px) { .demo .wrap { grid-template-columns: minmax(260px, 1fr) minmax(0, 2.2fr); } }
     .pick { margin-bottom: clamp(28px, 3vw, 40px); padding: clamp(20px, 2.6vw, 30px); border-radius: 26px; background: var(--bg); }
     .plans-title { margin-bottom: 16px; font-size: clamp(22px, 2vw, 28px); } .plans ~ .plans-title { margin-top: clamp(36px, 4vw, 56px); }
     .pick label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-weight: 700; } .pick output { font-size: 20px; letter-spacing: -.02em; }
@@ -378,6 +382,21 @@
       <span>The school, names and amounts on this page are examples.</span>
     </div>
   </div>
+  </section>
+
+  <section id="demo" class="demo">
+    <div class="wrap">
+      <div class="head">
+        <h2>See ClassKendra in 4 minutes</h2>
+        <p lang="hi">हिंदी में देखिए: फीस, हाज़िरी और अभिभावकों को WhatsApp रिमाइंडर।</p>
+        <p>A full tour of the app, in Hindi.</p>
+      </div>
+      <!-- Loads only when someone presses play, so the page stays fast. -->
+      <video controls playsinline preload="none" width="1280" height="720" poster="/demo-poster.jpg" aria-label="ClassKendra demo video in Hindi">
+        <source src="/classkendra-demo.mp4" type="video/mp4">
+        <a href="/classkendra-demo.mp4">Download the demo video</a>
+      </video>
+    </div>
   </section>
 
   <section id="features">
